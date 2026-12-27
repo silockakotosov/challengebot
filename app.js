@@ -1,4 +1,4 @@
-const D={interests:Object.keys(I),custom:[],hidden:[],skipped:[],todayTasks:[],curDate:null,dailyCount:3,reminder:"10:00",streak:0,lastActive:null,habits:[]};
+const D={interests:Object.keys(I),custom:[],hidden:[],skipped:[],todayTasks:[],curDate:null,dailyCount:3,reminder:"10:00",streak:0,lastActive:null,habits:[],history:{}};
 let S=load();
 function load(){try{const s=JSON.parse(localStorage.getItem("os7"));if(s&&s.interests)return{...D,...s}}catch(e){}return{...D}}
 function save(){try{localStorage.setItem("os7",JSON.stringify(S))}catch(e){}}
