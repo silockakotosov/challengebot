@@ -2,138 +2,455 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Дела на сегодня</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Мои дела на сегодня 🌸</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Comfortaa", sans-serif; background: linear-gradient(180deg, #ffe6f0 0%, #e8f4ff 100%); min-height: 100vh; color: #4a3f5a; overflow-x: hidden; }
-.app { padding: 16px; max-width: 500px; margin: 0 auto; }
-header { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 8px 24px rgba(255, 182, 213, 0.35); }
-.avatar { font-size: 48px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffd6e8, #d6e8ff); border-radius: 50%; animation: bounce 2s infinite ease-in-out; }
-.stats { display: flex; gap: 12px; flex: 1; justify-content: space-around; }
-.stat { display: flex; flex-direction: column; align-items: center; font-weight: 700; color: #ff7eb3; font-size: 20px; }
-.stat small { font-size: 10px; color: #a493b8; font-weight: 500; }
-main { margin-top: 16px; }
-.scene { position: relative; height: 260px; background: linear-gradient(180deg, #a8d8ff 0%, #d4eeff 60%, #c8e6a0 60%, #a8d67a 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 8px 24px rgba(140, 190, 255, 0.35); }
-.cloud { position: absolute; font-size: 40px; opacity: 0.9; animation: float 6s infinite ease-in-out; }
-.c1 { top: 20px; left: 10%; } .c2 { top: 50px; left: 55%; animation-delay: 2s; } .c3 { top: 15px; left: 80%; animation-delay: 4s; }
-.ground { position: absolute; bottom: 0; width: 100%; height: 40%; }
-.bunny { position: absolute; bottom: 25%; left: 20%; font-size: 56px; transition: left 0.4s ease; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
-.flower { position: absolute; bottom: 22%; font-size: 26px; }
-.f1 { left: 60%; } .f2 { left: 78%; } .f3 { left: 90%; }
-@keyframes float { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(20px); } }
-@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.step-btn { margin-top: 16px; width: 100%; padding: 18px; border: none; border-radius: 20px; background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: white; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 126, 179, 0.5); transition: transform 0.1s, box-shadow 0.2s; }
-.step-btn:active { transform: scale(0.96); box-shadow: 0 3px 8px rgba(255, 126, 179, 0.5); }
-.rewards { margin-top: 20px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 8px 24px rgba(255, 182, 213, 0.35); }
-.rewards h3 { font-size: 16px; margin-bottom: 12px; color: #ff7eb3; }
-.reward-list { display: flex; flex-direction: column; gap: 8px; }
-.reward { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff7fb; border-radius: 14px; font-size: 14px; transition: 0.3s; }
-.reward.done { background: #e6fff0; color: #3ba55d; text-decoration: line-through; }
-.reward span:first-child { font-size: 20px; }
-.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #4a3f5a; color: #fff; padding: 12px 24px; border-radius: 20px; font-size: 14px; opacity: 0; transition: 0.4s; pointer-events: none; z-index: 999; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #ffe9f2 0%, #e9f4ff 100%);
+  min-height: 100vh; color: #4a3f5a; padding-bottom: 90px;
+}
+.app { padding: 16px; max-width: 520px; margin: 0 auto; }
+
+/* Верхняя шапка */
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.title { font-size: 22px; font-weight: 800; color: #ff7eb3; }
+.date { font-size: 12px; color: #a493b8; }
+
+/* Карточка задачи */
+.card {
+  background: #fff; border-radius: 24px; padding: 22px;
+  box-shadow: 0 10px 30px rgba(255, 182, 213, 0.35);
+  margin-bottom: 14px;
+}
+.card-label { font-size: 12px; color: #a493b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.task-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.task-tag { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 10px; background: #fff0f7; color: #ff7eb3; font-weight: 600; margin-bottom: 18px; }
+.task-actions { display: flex; flex-direction: column; gap: 10px; }
+.btn {
+  border: none; border-radius: 16px; padding: 14px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: transform 0.1s, opacity 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: #fff; box-shadow: 0 6px 16px rgba(255, 126, 179, 0.45); }
+.btn-ghost { background: #f7f2fb; color: #7a6b91; }
+.btn-danger { background: #fff0f0; color: #e05a5a; }
+
+/* Маленькие кнопки под задачей */
+.row { display: flex; gap: 10px; }
+.row .btn { flex: 1; }
+
+/* Экран привычек и интересов */
+.section-title { font-size: 16px; font-weight: 700; color: #ff7eb3; margin: 18px 0 10px; }
+.list { display: flex; flex-direction: column; gap: 8px; }
+.item {
+  background: #fff; border-radius: 16px; padding: 14px; display: flex;
+  align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(255, 182, 213, 0.2);
+}
+.item-text { font-size: 14px; font-weight: 600; }
+.item-sub { font-size: 11px; color: #a493b8; margin-top: 2px; }
+.item-btn {
+  border: none; background: #fff0f7; color: #ff7eb3; font-weight: 700;
+  border-radius: 12px; padding: 8px 12px; cursor: pointer; font-size: 13px;
+}
+.item-btn.done { background: #e6fff0; color: #3ba55d; }
+.item-btn.del { background: #fff0f0; color: #e05a5a; }
+
+/* Форма добавления */
+.form { display: flex; gap: 8px; margin-bottom: 12px; }
+.form input, .form select {
+  flex: 1; border: none; border-radius: 14px; padding: 12px 14px; font-size: 14px;
+  background: #fff; color: #4a3f5a; box-shadow: 0 4px 14px rgba(255, 182, 213, 0.2);
+  outline: none;
+}
+.form button {
+  border: none; background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: #fff;
+  border-radius: 14px; padding: 0 18px; font-weight: 700; font-size: 18px; cursor: pointer;
+}
+
+/* Интересы — чипы */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 10px 14px; border-radius: 14px; background: #fff; font-size: 13px;
+  font-weight: 600; color: #7a6b91; cursor: pointer; transition: 0.2s;
+  box-shadow: 0 4px 14px rgba(255, 182, 213, 0.2);
+}
+.chip.active { background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: #fff; }
+
+/* Нижняя навигация */
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  display: flex; justify-content: space-around; padding: 10px 8px;
+  box-shadow: 0 -6px 20px rgba(255, 182, 213, 0.3); border-radius: 20px 20px 0 0;
+}
+.nav-btn {
+  border: none; background: transparent; font-size: 11px; color: #a493b8;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 4px 12px; border-radius: 12px; font-weight: 600;
+}
+.nav-btn.active { color: #ff7eb3; background: #fff0f7; }
+.nav-icon { font-size: 20px; }
+
+/* Тосты */
+.toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: #4a3f5a; color: #fff; padding: 10px 20px; border-radius: 16px;
+  font-size: 13px; opacity: 0; transition: 0.35s; pointer-events: none; z-index: 999;
+}
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+.page { display: none; }
+.page.active { display: block; }
 </style>
 </head>
 <body>
 <div class="app">
-<header>
-<div class="avatar">🐰</div>
-<div class="stats">
-<div class="stat"><span id="steps">0</span><small>👣 шаги</small></div>
-<div class="stat"><span id="stars">0</span><small>⭐ звёзды</small></div>
-<div class="stat"><span id="level">1</span><small>🏆 уровень</small></div>
+
+  <!-- Экран «Сегодня» -->
+  <div id="page-today" class="page active">
+    <div class="top">
+      <div>
+        <div class="title">Дела на сегодня</div>
+        <div class="date" id="todayDate"></div>
+      </div>
+      <div style="font-size:32px">🐰</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Твоё дело дня</div>
+      <div class="task-title" id="taskTitle">Загрузка...</div>
+      <div class="task-tag" id="taskTag">—</div>
+      <div class="task-actions">
+        <button class="btn btn-primary" id="btnDone">✅ Сделала!</button>
+        <div class="row">
+          <button class="btn btn-ghost" id="btnSkip">🔄 Пропустить</button>
+          <button class="btn btn-danger" id="btnHide">🚫 Больше не показывать</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding: 18px">
+      <div style="font-size:14px; color:#a493b8" id="doneCount">Сегодня выполнено: 0</div>
+    </div>
+  </div>
+
+  <!-- Экран «Мои дела» -->
+  <div id="page-custom" class="page">
+    <div class="top"><div class="title">Мои дела ✏️</div></div>
+    <div class="form">
+      <input id="customInput" placeholder="Например: выпить чай..." maxlength="80" />
+      <button id="addCustomBtn">+</button>
+    </div>
+    <div class="list" id="customList"></div>
+  </div>
+
+  <!-- Экран «Привычки» -->
+  <div id="page-habits" class="page">
+    <div class="top"><div class="title">Привычки 🌱</div></div>
+    <div class="form">
+      <input id="habitInput" placeholder="Например: 10 минут растяжки" maxlength="80" />
+      <button id="addHabitBtn">+</button>
+    </div>
+    <div class="list" id="habitList"></div>
+  </div>
+
+  <!-- Экран «Интересы» -->
+  <div id="page-interests" class="page">
+    <div class="top"><div class="title">Интересы 💫</div></div>
+    <div style="font-size:13px; color:#a493b8; margin-bottom:12px">
+      Выбери темы — из них будут подбираться дела дня
+    </div>
+    <div class="chips" id="interestChips"></div>
+  </div>
+
+  <!-- Нижняя навигация -->
+  <div class="nav">
+    <button class="nav-btn active" data-page="today"><span class="nav-icon">🌸</span>Сегодня</button>
+    <button class="nav-btn" data-page="custom"><span class="nav-icon">✏️</span>Мои дела</button>
+    <button class="nav-btn" data-page="habits"><span class="nav-icon">🌱</span>Привычки</button>
+    <button class="nav-btn" data-page="interests"><span class="nav-icon">💫</span>Интересы</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
 </div>
-</header>
-<main>
-<div class="scene">
-<div class="cloud c1">☁️</div>
-<div class="cloud c2">☁️</div>
-<div class="cloud c3">☁️</div>
-<div class="ground"></div>
-<div class="bunny" id="bunny">🐰</div>
-<div class="flower f1">🌷</div>
-<div class="flower f2">🌼</div>
-<div class="flower f3">🌸</div>
-</div>
-<button id="stepBtn" class="step-btn">Сделать шаг 👣</button>
-<div class="rewards">
-<h3>Награды за шаги ✨</h3>
-<div class="reward-list" id="rewardList"></div>
-</div>
-</main>
-<div class="toast" id="toast"></div>
-</div>
+
 <script>
 const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-let state = {
-  steps: parseInt(localStorage.getItem("steps") || "0"),
-  stars: parseInt(localStorage.getItem("stars") || "0"),
-  level: parseInt(localStorage.getItem("level") || "1"),
+tg.ready(); tg.expand();
+
+/* ---------- База дел по интересам ---------- */
+const INTERESTS = {
+  cozy:     { name: "Уют 🕯️",       tasks: ["Зажечь свечу и посидеть в тишине 5 минут", "Приготовить тёплый напиток и выпить без телефона", "Застелить постель красиво", "Провести 10 минут без гаджетов"] },
+  move:     { name: "Движение 🏃‍♀️", tasks: ["Сделать 20 приседаний", "Пройти 2000 шагов", "Потянуться 5 минут", "Станцевать под любимую песню"] },
+  create:   { name: "Творчество 🎨", tasks: ["Нарисовать что-то за 5 минут", "Сфотографировать красивый момент", "Придумать короткий стих", "Сделать коллаж из фото"] },
+  learn:    { name: "Учёба 📚",      tasks: ["Прочитать 5 страниц книги", "Выучить 5 новых слов", "Посмотреть короткое обучающее видео", "Записать 3 идеи в заметки"] },
+  selfcare: { name: "Забота о себе 🛁", tasks: ["Сделать маску для лица", "Выпить стакан воды", "Полежать 5 минут с закрытыми глазами", "Написать себе комплимент"] },
+  product:  { name: "Продуктивность ⚡", tasks: ["Разобрать одну маленькую кучу вещей", "Ответить на одно отложенное сообщение", "Составить список на завтра", "Убрать 5 минут в одной зоне"] },
 };
-const REWARDS = [
-  { steps: 5, icon: "🌷", text: "Первый цветочек" },
-  { steps: 10, icon: "🌸", text: "Сакура" },
-  { steps: 25, icon: "⭐", text: "Первая звезда" },
-  { steps: 50, icon: "🎀", text: "Ленточка" },
-  { steps: 100, icon: "🏆", text: "Мастер шагов" },
-];
-const $steps = document.getElementById("steps");
-const $stars = document.getElementById("stars");
-const $level = document.getElementById("level");
-const $bunny = document.getElementById("bunny");
-const $btn = document.getElementById("stepBtn");
-const $toast = document.getElementById("toast");
-const $rewardList = document.getElementById("rewardList");
-function save() {
-  localStorage.setItem("steps", state.steps);
-  localStorage.setItem("stars", state.stars);
-  localStorage.setItem("level", state.level);
+
+/* ---------- Состояние ---------- */
+const defaultState = {
+  interests: Object.keys(INTERESTS),
+  custom: [],
+  hidden: [],
+  skippedToday: [],
+  currentTask: null,
+  currentDate: null,
+  doneToday: 0,
+  habits: [],   // {id, text, lastDone: "YYYY-MM-DD", streak: n}
+};
+let state = load();
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem("onestep_state") || "null");
+    if (s && s.interests) return { ...defaultState, ...s };
+  } catch(e) {}
+  return { ...defaultState };
 }
-function render() {
-  $steps.textContent = state.steps;
-  $stars.textContent = state.stars;
-  $level.textContent = state.level;
-  const progress = (state.steps % 50) / 50;
-  const left = 20 + progress * 65;
-  $bunny.style.left = left + "%";
-  $rewardList.innerHTML = "";
-  REWARDS.forEach(r => {
-    const done = state.steps >= r.steps;
+function save() { localStorage.setItem("onestep_state", JSON.stringify(state)); }
+
+function today() { return new Date().toISOString().slice(0,10); }
+
+/* ---------- Утилиты ---------- */
+function showToast(text) {
+  const t = document.getElementById("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function allAvailableTasks() {
+  const pool = [];
+  // Из интересов
+  for (const key of state.interests) {
+    const group = INTERESTS[key];
+    if (!group) continue;
+    group.tasks.forEach(text => {
+      const id = "int:" + key + ":" + text;
+      if (!state.hidden.includes(id)) pool.push({ id, text, tag: group.name });
+    });
+  }
+  // Свои дела
+  state.custom.forEach(c => {
+    const id = "custom:" + c.id;
+    if (!state.hidden.includes(id)) pool.push({ id, text: c.text, tag: "Моё дело ✏️" });
+  });
+  return pool;
+}
+
+function pickRandomTask(excludeId = null) {
+  const pool = allAvailableTasks();
+  let filtered = pool.filter(t => t.id !== excludeId && !state.skippedToday.includes(t.id));
+  if (filtered.length === 0) {
+    // Если всё пропущено за сегодня — сбросим пропуски
+    state.skippedToday = [];
+    filtered = pool.filter(t => t.id !== excludeId);
+  }
+  if (filtered.length === 0) return null;
+  return filtered[Math.floor(Math.random() * filtered.length)];
+}
+
+/* ---------- Рендер «Сегодня» ---------- */
+function renderToday() {
+  // Сброс на новый день
+  if (state.currentDate !== today()) {
+    state.currentDate = today();
+    state.doneToday = 0;
+    state.skippedToday = [];
+    state.currentTask = null;
+    save();
+  }
+  if (!state.currentTask) {
+    state.currentTask = pickRandomTask();
+    save();
+  }
+
+  const task = state.currentTask;
+  const titleEl = document.getElementById("taskTitle");
+  const tagEl = document.getElementById("taskTag");
+
+  if (!task) {
+    titleEl.textContent = "Пока нет доступных дел 😢";
+    tagEl.textContent = "Добавь свои дела или выбери интересы";
+  } else {
+    titleEl.textContent = task.text;
+    tagEl.textContent = task.tag;
+  }
+
+  document.getElementById("doneCount").textContent = `Сегодня выполнено: ${state.doneToday}`;
+  document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+}
+
+function skipTask() {
+  if (!state.currentTask) return;
+  state.skippedToday.push(state.currentTask.id);
+  state.currentTask = pickRandomTask(state.currentTask.id);
+  save();
+  renderToday();
+  showToast("🔄 Ищем другое дело...");
+  tg.HapticFeedback?.impactOccurred("light");
+}
+
+function hideTask() {
+  if (!state.currentTask) return;
+  state.hidden.push(state.currentTask.id);
+  state.currentTask = pickRandomTask(state.currentTask.id);
+  save();
+  renderToday();
+  showToast("🚫 Больше не покажем это дело");
+  tg.HapticFeedback?.notificationOccurred("warning");
+}
+
+function doneTask() {
+  if (!state.currentTask) return;
+  state.doneToday++;
+  const oldId = state.currentTask.id;
+  state.currentTask = pickRandomTask(oldId);
+  save();
+  renderToday();
+  showToast("🎉 Молодец! Дело сделано");
+  tg.HapticFeedback?.notificationOccurred("success");
+}
+
+/* ---------- Свои дела ---------- */
+function renderCustom() {
+  const list = document.getElementById("customList");
+  list.innerHTML = "";
+  if (state.custom.length === 0) {
+    list.innerHTML = `<div style="text-align:center; padding:20px; color:#a493b8; font-size:13px">Пока нет своих дел. Добавь первое! ✏️</div>`;
+    return;
+  }
+  state.custom.forEach(c => {
     const el = document.createElement("div");
-    el.className = "reward" + (done ? " done" : "");
-    el.innerHTML = `<span>${r.icon}</span><span>${r.text}</span><span>${r.steps} 👣</span>`;
-    $rewardList.appendChild(el);
+    el.className = "item";
+    el.innerHTML = `<div class="item-text">${c.text}</div>
+      <button class="item-btn del" data-id="${c.id}">Удалить</button>`;
+    el.querySelector(".del").onclick = () => {
+      state.custom = state.custom.filter(x => x.id !== c.id);
+      save(); renderCustom();
+      showToast("Удалено");
+    };
+    list.appendChild(el);
   });
 }
-function showToast(text) {
-  $toast.textContent = text;
-  $toast.classList.add("show");
-  clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => $toast.classList.remove("show"), 2000);
+
+function addCustom() {
+  const inp = document.getElementById("customInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  state.custom.push({ id: Date.now(), text });
+  inp.value = "";
+  save(); renderCustom();
+  showToast("Добавлено ✨");
 }
-function makeStep() {
-  state.steps++;
-  if (state.steps % 5 === 0) { state.stars++; showToast("⭐ +1 звезда!"); }
-  const newLevel = Math.floor(state.steps / 20) + 1;
-  if (newLevel > state.level) {
-    state.level = newLevel;
-    showToast(`🏆 Уровень ${newLevel}!`);
-    tg.HapticFeedback?.notificationOccurred("success");
-  } else { tg.HapticFeedback?.impactOccurred("light"); }
-  REWARDS.forEach(r => { if (state.steps === r.steps) showToast(`${r.icon} ${r.text}!`); });
-  save(); render();
+
+/* ---------- Привычки ---------- */
+function renderHabits() {
+  const list = document.getElementById("habitList");
+  list.innerHTML = "";
+  if (state.habits.length === 0) {
+    list.innerHTML = `<div style="text-align:center; padding:20px; color:#a493b8; font-size:13px">Пока нет привычек. Создай первую 🌱</div>`;
+    return;
+  }
+  state.habits.forEach(h => {
+    const doneToday = h.lastDone === today();
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `
+      <div>
+        <div class="item-text">${h.text}</div>
+        <div class="item-sub">🔥 Серия: ${h.streak} дн.</div>
+      </div>
+      <div style="display:flex; gap:6px">
+        <button class="item-btn ${doneToday ? "done" : ""}" data-act="done">${doneToday ? "✅ Готово" : "Отметить"}</button>
+        <button class="item-btn del" data-act="del">✕</button>
+      </div>`;
+    el.querySelector('[data-act="done"]').onclick = () => {
+      if (h.lastDone === today()) {
+        showToast("Уже отмечено сегодня 🌸");
+        return;
+      }
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+      h.streak = (h.lastDone === yesterday) ? (h.streak + 1) : 1;
+      h.lastDone = today();
+      save(); renderHabits();
+      showToast(`🔥 Серия: ${h.streak} дн.`);
+      tg.HapticFeedback?.notificationOccurred("success");
+    };
+    el.querySelector('[data-act="del"]').onclick = () => {
+      state.habits = state.habits.filter(x => x.id !== h.id);
+      save(); renderHabits();
+    };
+    list.appendChild(el);
+  });
 }
-$btn.addEventListener("click", makeStep);
-$bunny.addEventListener("click", () => {
-  $bunny.style.transform = "scale(1.2)";
-  setTimeout(() => ($bunny.style.transform = ""), 200);
+
+function addHabit() {
+  const inp = document.getElementById("habitInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  state.habits.push({ id: Date.now(), text, lastDone: null, streak: 0 });
+  inp.value = "";
+  save(); renderHabits();
+  showToast("Привычка создана 🌱");
+}
+
+/* ---------- Интересы ---------- */
+function renderInterests() {
+  const wrap = document.getElementById("interestChips");
+  wrap.innerHTML = "";
+  Object.entries(INTERESTS).forEach(([key, val]) => {
+    const chip = document.createElement("div");
+    chip.className = "chip" + (state.interests.includes(key) ? " active" : "");
+    chip.textContent = val.name;
+    chip.onclick = () => {
+      if (state.interests.includes(key)) {
+        state.interests = state.interests.filter(k => k !== key);
+      } else {
+        state.interests.push(key);
+      }
+      save(); renderInterests();
+      // Обновим текущее дело, если оно из убранной категории
+      if (state.currentTask && state.currentTask.id.startsWith("int:" + key)) {
+        state.currentTask = pickRandomTask();
+        save(); renderToday();
+      }
+    };
+    wrap.appendChild(chip);
+  });
+}
+
+/* ---------- Навигация ---------- */
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + btn.dataset.page).classList.add("active");
+    if (btn.dataset.page === "custom") renderCustom();
+    if (btn.dataset.page === "habits") renderHabits();
+    if (btn.dataset.page === "interests") renderInterests();
+    if (btn.dataset.page === "today") renderToday();
+  };
 });
-render();
+
+/* ---------- Старт ---------- */
+document.getElementById("btnSkip").onclick = skipTask;
+document.getElementById("btnHide").onclick = hideTask;
+document.getElementById("btnDone").onclick = doneTask;
+document.getElementById("addCustomBtn").onclick = addCustom;
+document.getElementById("addHabitBtn").onclick = addHabit;
+document.getElementById("customInput").addEventListener("keypress", e => { if (e.key === "Enter") addCustom(); });
+document.getElementById("habitInput").addEventListener("keypress", e => { if (e.key === "Enter") addHabit(); });
+
+renderToday();
+renderCustom();
+renderHabits();
+renderInterests();
 </script>
 </body>
 </html>
