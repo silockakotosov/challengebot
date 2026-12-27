@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang=ru><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Дела на сегодня</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,sans-serif;background:linear-gradient(180deg,#ffe9f2,#e9f4ff);min-height:100vh;color:#4a3f5a;padding:16px 16px 90px}
+h1{font-size:22px;color:#ff7eb3;margin-bottom:4px}
+.date{font-size:12px;color:#a493b8;margin-bottom:10px}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(255,182,213,.3)}
+.lbl{font-size:11px;color:#a493b8;text-transform:uppercase;margin-bottom:6px}
+.ttl{font-size:19px;font-weight:700;margin-bottom:6px}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:9px;background:#fff0f7;color:#ff7eb3;font-weight:600;margin-bottom:10px}
+.btn{border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;width:100%}
+.p{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
+.g{background:#f7f2fb;color:#7a6b91}
+.r{background:#fff0f0;color:#e05a5a}
+.row{display:flex;gap:8px;margin-top:8px}
+.row .btn{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;box-shadow:0 -4px 16px rgba(255,182,213,.3);border-radius:18px 18px 0 0;z-index:99}
+.nb{border:none;background:none;font-size:10px;color:#a493b8;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;padding:4px 8px;border-radius:10px;cursor:pointer}
+.nb.act{color:#ff7eb3;background:#fff0f7}
+.ni{font-size:18px}
+.page{display:none}.page.act{display:block}
+.item{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(255,182,213,.2)}
+.it{font-size:13px;font-weight:600}
+.ib{border:none;background:#fff0f7;color:#ff7eb3;font-weight:700;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer}
+.ib.d{background:#e6fff0;color:#3ba55d}
+.ib.x{background:#fff0f0;color:#e05a5a}
+.form{display:flex;gap:6px;margin-bottom:12px}
+.form input{flex:1;border:none;border-radius:12px;padding:11px;font-size:13px;outline:none;box-shadow:0 3px 10px rgba(255,182,213,.2)}
+.form button{border:none;background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff;border-radius:12px;padding:0 16px;font-size:18px;font-weight:700;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 12px;border-radius:12px;background:#fff;font-size:12px;font-weight:600;color:#7a6b91;cursor:pointer;box-shadow:0 3px 10px rgba(255,182,213,.2)}
+.chip.on{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,60px);background:#4a3f5a;color:#fff;padding:9px 18px;border-radius:14px;font-size:12px;opacity:0;transition:.3s;pointer-events:none;z-index:999}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.streak{display:inline-block;background:linear-gradient(135deg,#ffb347,#ffcc70);color:#fff;font-weight:700;font-size:12px;padding:7px 12px;border-radius:12px;margin-bottom:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(74,63,90,.5);z-index:500;align-items:flex-end}
+.modal.on{display:flex}
+.mbox{background:#fff;width:100%;max-height:80vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px;max-width:520px;margin:0 auto}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-weight:600;font-size:14px}
+.opt{display:flex;gap:5px}
+.ob{border:none;width:32px;height:32px;border-radius:9px;background:#f7f2fb;color:#7a6b91;font-weight:700;font-size:13px;cursor:pointer}
+.ob.on{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
+.empty{text-align:center;padding:20px;color:#a493b8;font-size:12px}
+</style></head><body>
+<div id=p-today class="page act">
+<h1>Дела на сегодня</h1><div class=date id=dt></div>
+<div id=streak></div>
+<div id=tasks></div>
+<div class=card style="text-align:center;padding:10px"><div style="font-size:12px;color:#a493b8" id=done>Сегодня выполнено: 0</div></div>
+<button class="btn g" id=openSet>⚙️ Настроить количество дел и напоминания</button>
+</div>
+<div id=p-list class=page>
+<h1>Список дел 📋</h1>
+<div class=form><input id=todoIn placeholder="Название дела..."><button id=todoAdd>+</button></div>
+<div id=todoList></div>
+</div>
+<div id=p-custom class=page>
+<h1>Мои дела ✏️</h1>
+<div class=form><input id=custIn placeholder="Своё дело..."><button id=custAdd>+</button></div>
+<div id=custList></div>
+</div>
+<div id=p-habits class=page>
+<h1>Привычки 🌱</h1>
+<div class=form><input id=habIn placeholder="Новая привычка..."><button id=habAdd>+</button></div>
+<div id=habList></div>
+</div>
+<div id=p-interests class=page>
+<h1>Интересы 💫</h1>
+<div style="font-size:12px;color:#a493b8;margin-bottom:10px">Выбери темы для дел дня</div>
+<div class=chips id=chips></div>
+</div>
+<div class=nav>
+<button class="nb act" data-p=today><span class=ni>🌸</span>Сегодня</button>
+<button class=nb data-p=list><span class=ni>📋</span>Список</button>
+<button class=nb data-p=custom><span class=ni>✏️</span>Мои дела</button>
+<button class=nb data-p=habits><span class=ni>🌱</span>Привычки</button>
+<button class=nb data-p=interests><span class=ni>💫</span>Интересы</button>
+</div>
+<div class=toast id=toast></div>
+<div class=modal id=modal><div class=mbox>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<div style="font-size:17px;font-weight:800;color:#ff7eb3">Настройки ⚙️</div>
+<button id=closeSet style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
+</div>
+<div class=card>
+<div class=mrow><span>Дел на сегодня</span><div class=opt id=opts>
+<button class=ob data-n=1>1</button><button class=ob data-n=2>2</button><button class=ob data-n=3>3</button><button class=ob data-n=4>4</button><button class=ob data-n=5>5</button>
+</div></div>
+</div>
+<div class=card>
+<div class=mrow><span>🔔 Время напоминания</span><input type=time id=remTime value="10:00" style="border:none;background:#f7f2fb;border-radius:10px;padding:7px 10px;font-weight:600"></div>
+<div style="font-size:10px;color:#a493b8;margin-top:6px">Время сохраняется. Реальные пуши из Telegram добавим позже.</div>
+</div>
+<button class="btn p" id=saveSet>Сохранить</button>
+</div></div>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const I={communication:{name:"Общение 💬",tasks:["Написать старому другу","Позвонить близкому","Отправить приятное сообщение","Спросить как дела"]},videogames:{name:"Видеоигры 🎮",tasks:["Пройти один уровень","Попробовать новую демо-игру","Поиграть 15 минут","Найти новую игру"]},learning:{name:"Изучение нового ✨",tasks:["Узнать новый факт","Попробовать новое хобби 10 мин","Прочитать статью","Посмотреть видео о хобби"]},cleaning:{name:"Уборка 🧹",tasks:["Убрать 5 минут в зоне","Протереть полки","Разобрать полку","Вымыть посуду сразу"]},food:{name:"Питание 🥗",tasks:["Выпить стакан воды","Съесть фрукт","Приготовить новое","Позавтракать без телефона"]},sport:{name:"Спорт 🏃",tasks:["Сделать 20 приседаний","Пройти 2000 шагов","Потянуться 5 минут","Станцевать под песню"]},study:{name:"Учёба 📚",tasks:["Прочитать 5 страниц","Выучить 5 слов","Записать 3 идеи","Повторить материал"]},money:{name:"Деньги 💰",tasks:["Записать расходы","Проверить баланс","Отложить сумму","Отказаться от лишней покупки"]},creativity:{name:"Творчество 🎨",tasks:["Нарисовать за 5 минут","Сфотографировать момент","Придумать стих","Сделать коллаж"]},random:{name:"Случайные дела 🎲",tasks:["Пойти новой дорогой","Выпить новый напиток","Новый жанр музыки","Поменять что-то в интерьере"]},health:{name:"Здоровье 💚",tasks:["Сделать маску","Полежать 5 минут","Выпить витамины","Написать себе комплимент"]}};
+const D={interests:Object.keys(I),custom:[],todoList:[],hidden:[],skipped:[],todayTasks:[],curDate:null,doneToday:0,dailyCount:3,reminder:"10:00",streak:0,lastActive:null,habits:[]};
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem("os3"));if(s&&s.interests)return{...D,...s}}catch(e){}return{...D}}
+function save(){localStorage.setItem("os3",JSON.stringify(S))}
+function today(){return new Date().toISOString().slice(0,10)}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove("on"),1800)}
+function plural(n){if(n%10==1&&n%100!=11)return"день";if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return"дня";return"дней"}
+function pool(){const a=[];for(const k of S.interests){const g=I[k];if(!g)continue;g.tasks.forEach(t=>{const id="i:"+k+":"+t;if(!S.hidden.includes(id))a.push({id,text:t,tag:g.name})})}S.custom.forEach(c=>{const id="c:"+c.id;if(!S.hidden.includes(id))a.push({id,text:c.text,tag:"Моё дело ✏️"})});return a}
+function pick(ex=[]){const a=pool();let f=a.filter(x=>!ex.includes(x.id));if(!f.length)f=a;if(!f.length)return null;return f[Math.floor(Math.random()*f.length)]}
+function checkDay(){const d=today();if(S.curDate!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(S.lastActive&&S.lastActive!==y&&S.lastActive!==S.curDate)S.streak=0;S.curDate=d;S.doneToday=0;S.skipped=[];S.todayTasks=[];save()}}
+function renderToday(){try{checkDay();const need=S.dailyCount-S.todayTasks.length;if(need>0){const ex=S.todayTasks.map(t=>t.id);for(let i=0;i<need;i++){const t=pick([...ex,...S.skipped]);if(!t)break;S.todayTasks.push(t);ex.push(t.id)}save()}const c=document.getElementById("tasks");c.innerHTML="";if(!S.todayTasks.length){c.innerHTML='<div class=card style="text-align:center"><div class=ttl>Пока нет дел 😢</div></div>'}else{S.todayTasks.forEach((t,i)=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<div class=lbl>Дело ${i+1} из ${S.todayTasks.length}</div><div class=ttl>${t.text}</div><div class=tag>${t.tag}</div><button class="btn p" data-a=d data-i=${i}>✅ Сделала!</button><div class=row><button class="btn g" data-a=s data-i=${i}>🔄 Пропустить</button><button class="btn r" data-a=h data-i=${i}>🚫 Не показывать</button></div>`;d.querySelector("[data-a=d]").onclick=()=>doneTask(i);d.querySelector("[data-a=s]").onclick=()=>skipTask(i);d.querySelector("[data-a=h]").onclick=()=>hideTask(i);c.appendChild(d)})}document.getElementById("done").textContent=`Сегодня выполнено: ${S.doneToday}`;document.getElementById("dt").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});const sb=document.getElementById("streak");sb.innerHTML=S.streak>0?`<span class=streak>🔥 Серия: ${S.streak} ${plural(S.streak)}</span>`:`<span class=streak style="background:#f7f2fb;color:#a493b8">🔥 Серия: 0 дней</span>`}catch(e){console.error(e)}}
+function doneTask(i){const t=S.todayTasks[i];if(!t)return;S.doneToday++;const d=today();if(S.lastActive!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.lastActive===y?S.streak+1:1;S.lastActive=d}const ex=S.todayTasks.map(x=>x.id).concat(S.skipped);const n=pick(ex);if(n)S.todayTasks[i]=n;else S.todayTasks.splice(i,1);save();renderToday();toast("🎉 Молодец!");tg?.HapticFeedback?.notificationOccurred("success")}
+function skipTask(i){const t=S.todayTasks[i];if(!t)return;S.skipped.push(t.id);const ex=S.todayTasks.map(x=>x.id).concat(S.skipped);const n=pick(ex);if(n)S.todayTasks[i]=n;else S.todayTasks.splice(i,1);save();renderToday();toast("🔄 Ищем другое...")}
+function hideTask(i){const t=S.todayTasks[i];if(!t)return;S.hidden.push(t.id);const ex=S.todayTasks.map(x=>x.id).concat(S.skipped);const n=pick(ex);if(n)S.todayTasks[i]=n;else S.todayTasks.splice(i,1);save();renderToday();toast("🚫 Больше не покажем")}
+function renderCust(){const l=document.getElementById("custList");l.innerHTML="";if(!S.custom.length){l.innerHTML='<div class=empty>Нет своих дел ✏️</div>';return}S.custom.forEach(c=>{const e=document.createElement("div");e.className="item";e.innerHTML=`<div class=it>${c.text}</div><button class="ib x">✕</button>`;e.querySelector(".x").onclick=()=>{S.custom=S.custom.filter(x=>x.id!==c.id);save();renderCust()};l.appendChild(e)})}
+function addCust(){const i=document.getElementById("custIn"),t=i.value.trim();if(!t)return;S.custom.push({id:Date.now(),text:t});i.value="";save();renderCust();toast("Добавлено ✨")}
+function renderTodo(){const l=document.getElementById("todoList");l.innerHTML="";if(!S.todoList.length){l.innerHTML='<div class=empty>Список пуст 📋</div>';return}S.todoList.forEach(it=>{const e=document.createElement("div");e.className="item";e.innerHTML=`<div style="flex:1"><div class=it style="${it.done?"text-decoration:line-through;opacity:.6":""}">${it.text}</div></div><div style="display:flex;gap:5px"><button class="ib ${it.done?"d":""}" data-a=t>${it.done?"↩️":"✅"}</button><button class="ib x" data-a=x>✕</button></div>`;e.querySelector("[data-a=t]").onclick=()=>{it.done=!it.done;save();renderTodo()};e.querySelector("[data-a=x]").onclick=()=>{S.todoList=S.todoList.filter(x=>x.id!==it.id);save();renderTodo()};l.appendChild(e)})}
+function addTodo(){const i=document.getElementById("todoIn"),t=i.value.trim();if(!t)return;S.todoList.push({id:Date.now(),text:t,done:false});i.value="";save();renderTodo();toast("Добавлено 📋")}
+function renderHabits(){const l=document.getElementById("habList");l.innerHTML="";if(!S.habits.length){l.innerHTML='<div class=empty>Привычек пока нет 🌱</div>';return}S.habits.forEach(h=>{const done=h.lastDone===today();const e=document.createElement("div");e.className="item";e.innerHTML=`<div><div class=it>${h.text}</div><div style="font-size:10px;color:#a493b8">🔥 ${h.streak} дн.</div></div><div style="display:flex;gap:5px"><button class="ib ${done?"d":""}" data-a=d>${done?"✅":"Отметить"}</button><button class="ib x" data-a=x>✕</button></div>`;e.querySelector("[data-a=d]").onclick=()=>{if(h.lastDone===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);h.streak=h.lastDone===y?h.streak+1:1;h.lastDone=today();save();renderHabits();toast(`🔥 ${h.streak} дн.`)};e.querySelector("[data-a=x]").onclick=()=>{S.habits=S.habits.filter(x=>x.id!==h.id);save();renderHabits()};l.appendChild(e)})}
+function addHabit(){const i=document.getElementById("habIn"),t=i.value.trim();if(!t)return;S.habits.push({id:Date.now(),text:t,lastDone:null,streak:0});i.value="";save();renderHabits();toast("Привычка создана 🌱")}
+function renderInt(){const w=document.getElementById("chips");w.innerHTML="";Object.entries(I).forEach(([k,v])=>{const c=document.createElement("div");c.className="chip"+(S.interests.includes(k)?" on":"");c.textContent=v.name;c.onclick=()=>{S.interests=S.interests.includes(k)?S.interests.filter(x=>x!==k):[...S.interests,k];save();renderInt();S.todayTasks=S.todayTasks.filter(t=>!t.id.startsWith("i:"+k+":"));save();renderToday()};w.appendChild(c)})}
+const modal=document.getElementById("modal");
+document.getElementById("openSet").onclick=()=>{modal.classList.add("on");document.querySelectorAll("#opts .ob").forEach(b=>b.classList.toggle("on",+b.dataset.n===S.dailyCount));document.getElementById("remTime").value=S.reminder||"10:00"};
+document.getElementById("closeSet").onclick=()=>modal.classList.remove("on");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("on")};
+document.querySelectorAll("#opts .ob").forEach(b=>{b.onclick=()=>{document.querySelectorAll("#opts .ob").forEach(x=>x.classList.remove("on"));b.classList.add("on")}});
+document.getElementById("saveSet").onclick=()=>{const a=document.querySelector("#opts .ob.on");S.dailyCount=a?+a.dataset.n:S.dailyCount;S.reminder=document.getElementById("remTime").value||"10:00";save();modal.classList.remove("on");renderToday();toast("Сохранено ⚙️")};
+document.querySelectorAll(".nb").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));b.classList.add("act");document.querySelectorAll(".page").forEach(p=>p.classList.remove("act"));document.getElementById("p-"+b.dataset.p).classList.add("act");if(b.dataset.p==="today")renderToday();if(b.dataset.p==="list")renderTodo();if(b.dataset.p==="custom")renderCust();if(b.dataset.p==="habits")renderHabits();if(b.dataset.p==="interests")renderInt()}});
+document.getElementById("custAdd").onclick=addCust;
+document.getElementById("todoAdd").onclick=addTodo;
+document.getElementById("habAdd").onclick=addHabit;
+document.getElementById("custIn").addEventListener("keypress",e=>{if(e.key==="Enter")addCust()});
+document.getElementById("todoIn").addEventListener("keypress",e=>{if(e.key==="Enter")addTodo()});
+document.getElementById("habIn").addEventListener("keypress",e=>{if(e.key==="Enter")addHabit()});
+renderToday();renderCust();renderTodo();renderHabits();renderInt();
+</script></body></html>
