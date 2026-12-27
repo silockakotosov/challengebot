@@ -14,23 +14,21 @@ body {
 }
 .app { padding: 16px; max-width: 520px; margin: 0 auto; }
 
-/* Верхняя шапка */
 .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .title { font-size: 22px; font-weight: 800; color: #ff7eb3; }
 .date { font-size: 12px; color: #a493b8; }
 
-/* Карточка задачи */
 .card {
-  background: #fff; border-radius: 24px; padding: 22px;
+  background: #fff; border-radius: 24px; padding: 20px;
   box-shadow: 0 10px 30px rgba(255, 182, 213, 0.35);
   margin-bottom: 14px;
 }
 .card-label { font-size: 12px; color: #a493b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-.task-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
-.task-tag { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 10px; background: #fff0f7; color: #ff7eb3; font-weight: 600; margin-bottom: 18px; }
-.task-actions { display: flex; flex-direction: column; gap: 10px; }
+.task-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.task-tag { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 10px; background: #fff0f7; color: #ff7eb3; font-weight: 600; margin-bottom: 14px; }
+
 .btn {
-  border: none; border-radius: 16px; padding: 14px; font-size: 15px; font-weight: 700;
+  border: none; border-radius: 16px; padding: 13px; font-size: 14px; font-weight: 700;
   cursor: pointer; transition: transform 0.1s, opacity 0.2s;
 }
 .btn:active { transform: scale(0.97); }
@@ -38,12 +36,11 @@ body {
 .btn-ghost { background: #f7f2fb; color: #7a6b91; }
 .btn-danger { background: #fff0f0; color: #e05a5a; }
 
-/* Маленькие кнопки под задачей */
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
 
-/* Экран привычек и интересов */
 .section-title { font-size: 16px; font-weight: 700; color: #ff7eb3; margin: 18px 0 10px; }
+
 .list { display: flex; flex-direction: column; gap: 8px; }
 .item {
   background: #fff; border-radius: 16px; padding: 14px; display: flex;
@@ -58,9 +55,8 @@ body {
 .item-btn.done { background: #e6fff0; color: #3ba55d; }
 .item-btn.del { background: #fff0f0; color: #e05a5a; }
 
-/* Форма добавления */
 .form { display: flex; gap: 8px; margin-bottom: 12px; }
-.form input, .form select {
+.form input {
   flex: 1; border: none; border-radius: 14px; padding: 12px 14px; font-size: 14px;
   background: #fff; color: #4a3f5a; box-shadow: 0 4px 14px rgba(255, 182, 213, 0.2);
   outline: none;
@@ -70,7 +66,6 @@ body {
   border-radius: 14px; padding: 0 18px; font-weight: 700; font-size: 18px; cursor: pointer;
 }
 
-/* Интересы — чипы */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   padding: 10px 14px; border-radius: 14px; background: #fff; font-size: 13px;
@@ -79,21 +74,20 @@ body {
 }
 .chip.active { background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: #fff; }
 
-/* Нижняя навигация */
 .nav {
   position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
   display: flex; justify-content: space-around; padding: 10px 8px;
   box-shadow: 0 -6px 20px rgba(255, 182, 213, 0.3); border-radius: 20px 20px 0 0;
+  z-index: 100;
 }
 .nav-btn {
   border: none; background: transparent; font-size: 11px; color: #a493b8;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
-  cursor: pointer; padding: 4px 12px; border-radius: 12px; font-weight: 600;
+  cursor: pointer; padding: 4px 10px; border-radius: 12px; font-weight: 600;
 }
 .nav-btn.active { color: #ff7eb3; background: #fff0f7; }
 .nav-icon { font-size: 20px; }
 
-/* Тосты */
 .toast {
   position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(80px);
   background: #4a3f5a; color: #fff; padding: 10px 20px; border-radius: 16px;
@@ -103,12 +97,30 @@ body {
 
 .page { display: none; }
 .page.active { display: block; }
+
+.streak-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, #ffb347, #ffcc70); color: #fff;
+  font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(255, 179, 71, 0.4);
+}
+
+.settings-box { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(255, 182, 213, 0.2); }
+.settings-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; font-size: 14px; font-weight: 600; }
+.settings-options { display: flex; gap: 6px; }
+.opt-btn {
+  border: none; width: 34px; height: 34px; border-radius: 10px; background: #f7f2fb;
+  color: #7a6b91; font-weight: 700; cursor: pointer; font-size: 14px;
+}
+.opt-btn.active { background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: #fff; }
+
+.empty-msg { text-align: center; padding: 24px; color: #a493b8; font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Экран «Сегодня» -->
+  <!-- =============== СЕГОДНЯ =============== -->
   <div id="page-today" class="page active">
     <div class="top">
       <div>
@@ -118,25 +130,21 @@ body {
       <div style="font-size:32px">🐰</div>
     </div>
 
-    <div class="card">
-      <div class="card-label">Твоё дело дня</div>
-      <div class="task-title" id="taskTitle">Загрузка...</div>
-      <div class="task-tag" id="taskTag">—</div>
-      <div class="task-actions">
-        <button class="btn btn-primary" id="btnDone">✅ Сделала!</button>
-        <div class="row">
-          <button class="btn btn-ghost" id="btnSkip">🔄 Пропустить</button>
-          <button class="btn btn-danger" id="btnHide">🚫 Больше не показывать</button>
-        </div>
-      </div>
+    <div id="streakBox" style="margin-bottom:14px"></div>
+
+    <!-- Контейнер для карточек дел -->
+    <div id="tasksContainer"></div>
+
+    <div class="card" style="text-align:center; padding: 14px">
+      <div style="font-size:13px; color:#a493b8" id="doneCount">Сегодня выполнено: 0</div>
     </div>
 
-    <div class="card" style="text-align:center; padding: 18px">
-      <div style="font-size:14px; color:#a493b8" id="doneCount">Сегодня выполнено: 0</div>
-    </div>
+    <button class="btn btn-ghost" id="openSettings" style="width:100%">
+      ⚙️ Настроить количество дел и напоминания
+    </button>
   </div>
 
-  <!-- Экран «Мои дела» -->
+  <!-- =============== МОИ ДЕЛА =============== -->
   <div id="page-custom" class="page">
     <div class="top"><div class="title">Мои дела ✏️</div></div>
     <div class="form">
@@ -146,7 +154,18 @@ body {
     <div class="list" id="customList"></div>
   </div>
 
-  <!-- Экран «Привычки» -->
+  <!-- =============== СПИСОК ДЕЛ (основа) =============== -->
+  <div id="page-list" class="page">
+    <div class="top"><div class="title">Список дел 📋</div></div>
+    <div class="form">
+      <input id="todoInput" placeholder="Название дела..." maxlength="80" />
+      <button id="addTodoBtn">+</button>
+    </div>
+    <div class="list" id="todoList"></div>
+    <div class="empty-msg" id="todoEmpty">Пока пусто. Добавь первое дело!</div>
+  </div>
+
+  <!-- =============== ПРИВЫЧКИ =============== -->
   <div id="page-habits" class="page">
     <div class="top"><div class="title">Привычки 🌱</div></div>
     <div class="form">
@@ -156,7 +175,7 @@ body {
     <div class="list" id="habitList"></div>
   </div>
 
-  <!-- Экран «Интересы» -->
+  <!-- =============== ИНТЕРЕСЫ =============== -->
   <div id="page-interests" class="page">
     <div class="top"><div class="title">Интересы 💫</div></div>
     <div style="font-size:13px; color:#a493b8; margin-bottom:12px">
@@ -165,9 +184,10 @@ body {
     <div class="chips" id="interestChips"></div>
   </div>
 
-  <!-- Нижняя навигация -->
+  <!-- =============== НИЖНЯЯ НАВИГАЦИЯ =============== -->
   <div class="nav">
     <button class="nav-btn active" data-page="today"><span class="nav-icon">🌸</span>Сегодня</button>
+    <button class="nav-btn" data-page="list"><span class="nav-icon">📋</span>Список</button>
     <button class="nav-btn" data-page="custom"><span class="nav-icon">✏️</span>Мои дела</button>
     <button class="nav-btn" data-page="habits"><span class="nav-icon">🌱</span>Привычки</button>
     <button class="nav-btn" data-page="interests"><span class="nav-icon">💫</span>Интересы</button>
@@ -176,77 +196,90 @@ body {
   <div class="toast" id="toast"></div>
 </div>
 
+<!-- =============== МОДАЛКА НАСТРОЕК =============== -->
+<div id="settingsModal" style="display:none; position:fixed; inset:0; background:rgba(74,63,90,0.5); z-index:500; align-items:flex-end;">
+  <div style="background:#fff; width:100%; max-height:85vh; overflow-y:auto; border-radius:24px 24px 0 0; padding:20px; max-width:520px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div style="font-size:18px; font-weight:800; color:#ff7eb3;">Настройки ⚙️</div>
+      <button id="closeSettings" style="border:none; background:#f7f2fb; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; color:#7a6b91;">✕</button>
+    </div>
+
+    <div class="settings-box">
+      <div class="settings-row">
+        <span>Дел на сегодня</span>
+        <div class="settings-options" id="countOptions">
+          <button class="opt-btn" data-n="1">1</button>
+          <button class="opt-btn" data-n="2">2</button>
+          <button class="opt-btn" data-n="3">3</button>
+          <button class="opt-btn" data-n="4">4</button>
+          <button class="opt-btn" data-n="5">5</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-box">
+      <div class="settings-row">
+        <span>🔔 Напоминание</span>
+        <input type="time" id="reminderTime" value="10:00"
+          style="border:none; background:#f7f2fb; border-radius:12px; padding:8px 12px; font-size:14px; color:#4a3f5a; font-weight:600;" />
+      </div>
+      <div style="font-size:11px; color:#a493b8; margin-top:8px; line-height:1.4;">
+        Время сохраняется. Для реальных уведомлений из Telegram нужен серверный код бота — сделаем в следующем шаге.
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="saveSettings" style="width:100%; margin-top:8px;">Сохранить</button>
+  </div>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp;
 tg.ready(); tg.expand();
 
-/* ---------- База дел по интересам ---------- */
+/* ============ ИНТЕРЕСЫ И ДЕЛА ============ */
 const INTERESTS = {
-  cozy:     { name: "Уют 🕯️",       tasks: ["Зажечь свечу и посидеть в тишине 5 минут", "Приготовить тёплый напиток и выпить без телефона", "Застелить постель красиво", "Провести 10 минут без гаджетов"] },
-  move:     { name: "Движение 🏃‍♀️", tasks: ["Сделать 20 приседаний", "Пройти 2000 шагов", "Потянуться 5 минут", "Станцевать под любимую песню"] },
-  create:   { name: "Творчество 🎨", tasks: ["Нарисовать что-то за 5 минут", "Сфотографировать красивый момент", "Придумать короткий стих", "Сделать коллаж из фото"] },
-  learn:    { name: "Учёба 📚",      tasks: ["Прочитать 5 страниц книги", "Выучить 5 новых слов", "Посмотреть короткое обучающее видео", "Записать 3 идеи в заметки"] },
-  selfcare: { name: "Забота о себе 🛁", tasks: ["Сделать маску для лица", "Выпить стакан воды", "Полежать 5 минут с закрытыми глазами", "Написать себе комплимент"] },
-  product:  { name: "Продуктивность ⚡", tasks: ["Разобрать одну маленькую кучу вещей", "Ответить на одно отложенное сообщение", "Составить список на завтра", "Убрать 5 минут в одной зоне"] },
+  communication: { name: "Общение 💬", tasks: ["Написать старому другу", "Позвонить близкому человеку", "Отправить кому-то приятное сообщение", "Спросить у знакомого, как его дела"] },
+  videogames:    { name: "Видеоигры 🎮", tasks: ["Пройти один уровень в любимой игре", "Попробовать новую демо-игру", "Поиграть 15 минут без спешки", "Найти новую игру в подборке"] },
+  learning:      { name: "Изучение нового ✨", tasks: ["Узнать один интересный факт", "Попробовать новый вид спорта/хобби (10 мин)", "Прочитать статью о новой теме", "Посмотреть короткое видео о новом хобби"] },
+  cleaning:      { name: "Уборка 🧹", tasks: ["Убрать 5 минут в одной зоне", "Протереть полки от пыли", "Разобрать одну полку", "Вымыть посуду сразу после еды"] },
+  food:          { name: "Питание 🥗", tasks: ["Выпить стакан воды", "Съесть фрукт или овощ", "Приготовить что-то новое", "Позавтракать без телефона"] },
+  sport:         { name: "Спорт 🏃‍♀️", tasks: ["Сделать 20 приседаний", "Пройти 2000 шагов", "Потянуться 5 минут", "Станцевать под любимую песню"] },
+  study:         { name: "Учёба 📚", tasks: ["Прочитать 5 страниц книги", "Выучить 5 новых слов", "Записать 3 идеи в заметки", "Повторить материал 10 минут"] },
+  money:         { name: "Деньги 💰", tasks: ["Записать расходы за день", "Проверить баланс", "Отложить небольшую сумму", "Отказаться от одной лишней покупки"] },
+  creativity:    { name: "Творчество 🎨", tasks: ["Нарисовать что-то за 5 минут", "Сфотографировать красивый момент", "Придумать короткий стих", "Сделать коллаж из фото"] },
+  random:        { name: "Случайные дела 🎲", tasks: ["Пойти новой дорогой домой", "Выпить новый напиток", "Послушать новый жанр музыки", "Поменять что-то в интерьере"] },
+  health:        { name: "Здоровье 💚", tasks: ["Сделать маску для лица", "Полежать 5 минут с закрытыми глазами", "Выпить витамины", "Написать себе комплимент"] },
 };
 
-/* ---------- Состояние ---------- */
+/* ============ СОСТОЯНИЕ ============ */
 const defaultState = {
   interests: Object.keys(INTERESTS),
   custom: [],
+  todoList: [],           // список дел (основа)
   hidden: [],
   skippedToday: [],
-  currentTask: null,
+  todayTasks: [],         // массив текущих задач {id, text, tag}
   currentDate: null,
   doneToday: 0,
-  habits: [],   // {id, text, lastDone: "YYYY-MM-DD", streak: n}
+  dailyCount: 3,          // 1-5 дел на сегодня
+  reminderTime: "10:00",
+  streak: 0,
+  lastActiveDate: null,
+  habits: [],
 };
 let state = load();
 
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem("onestep_state") || "null");
+    const s = JSON.parse(localStorage.getItem("onestep_state2") || "null");
     if (s && s.interests) return { ...defaultState, ...s };
   } catch(e) {}
   return { ...defaultState };
 }
-function save() { localStorage.setItem("onestep_state", JSON.stringify(state)); }
+function save() { localStorage.setItem("onestep_state2", JSON.stringify(state)); }
+function today() { return new Date().toISOString().slice(0,10); }
 
-function renderToday() {
-  try {
-    if (state.currentDate !== today()) {
-      state.currentDate = today();
-      state.doneToday = 0;
-      state.skippedToday = [];
-      state.currentTask = null;
-      save();
-    }
-    if (!state.currentTask) {
-      state.currentTask = pickRandomTask();
-      save();
-    }
-
-    const task = state.currentTask;
-    const titleEl = document.getElementById("taskTitle");
-    const tagEl = document.getElementById("taskTag");
-
-    if (!task) {
-      titleEl.textContent = "Пока нет доступных дел 😢";
-      tagEl.textContent = "Добавь свои дела или выбери интересы";
-    } else {
-      titleEl.textContent = task.text;
-      tagEl.textContent = task.tag;
-    }
-
-    document.getElementById("doneCount").textContent = `Сегодня выполнено: ${state.doneToday}`;
-    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
-  } catch (e) {
-    console.error(e);
-    document.getElementById("taskTitle").textContent = "Ошибка загрузки, обнови";
-  }
-}
-
-/* ---------- Утилиты ---------- */
+/* ============ ТОСТЫ ============ */
 function showToast(text) {
   const t = document.getElementById("toast");
   t.textContent = text;
@@ -255,9 +288,9 @@ function showToast(text) {
   showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
+/* ============ ПУЛ ЗАДАЧ ============ */
 function allAvailableTasks() {
   const pool = [];
-  // Из интересов
   for (const key of state.interests) {
     const group = INTERESTS[key];
     if (!group) continue;
@@ -266,7 +299,6 @@ function allAvailableTasks() {
       if (!state.hidden.includes(id)) pool.push({ id, text, tag: group.name });
     });
   }
-  // Свои дела
   state.custom.forEach(c => {
     const id = "custom:" + c.id;
     if (!state.hidden.includes(id)) pool.push({ id, text: c.text, tag: "Моё дело ✏️" });
@@ -274,93 +306,493 @@ function allAvailableTasks() {
   return pool;
 }
 
-function pickRandomTask(excludeId = null) {
+function pickRandomTask(excludeIds = []) {
   const pool = allAvailableTasks();
-  let filtered = pool.filter(t => t.id !== excludeId && !state.skippedToday.includes(t.id));
-  if (filtered.length === 0) {
-    // Если всё пропущено за сегодня — сбросим пропуски
-    state.skippedToday = [];
-    filtered = pool.filter(t => t.id !== excludeId);
-  }
+  let filtered = pool.filter(t => !excludeIds.includes(t.id));
+  if (filtered.length === 0) filtered = pool;
   if (filtered.length === 0) return null;
   return filtered[Math.floor(Math.random() * filtered.length)];
 }
 
-/* ---------- Рендер «Сегодня» ---------- */
-function renderToday() {
-  // Сброс на новый день
-  if (state.currentDate !== today()) {
-    state.currentDate = today();
+/* ============ ЕЖЕДНЕВНЫЙ СБРОС + СЕРИЯ ============ */
+function checkNewDay() {
+  const d = today();
+  if (state.currentDate !== d) {
+    // серия: если вчера было выполнено хотя бы 1 дело — сохраняем, иначе сбрасываем
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (state.currentDate && state.currentDate !== yesterday && state.doneToday === 0) {
+      // Пропущен день — сброс серии
+      if (state.lastActiveDate && state.lastActiveDate !== yesterday && state.lastActiveDate !== state.currentDate) {
+        state.streak = 0;
+      }
+    }
+    state.currentDate = d;
     state.doneToday = 0;
     state.skippedToday = [];
-    state.currentTask = null;
+    state.todayTasks = [];
     save();
   }
-  if (!state.currentTask) {
-    state.currentTask = pickRandomTask();
-    save();
+}
+
+/* ============ РЕНДЕР СЕГОДНЯ ============ */
+function renderToday() {
+  try {
+    checkNewDay();
+
+    // Заполняем задачи на сегодня
+    const need = state.dailyCount - state.todayTasks.length;
+    if (state.todayTasks.length < state.dailyCount) {
+      const existingIds = state.todayTasks.map(t => t.id);
+      for (let i = 0; i < need; i++) {
+        const t = pickRandomTask([...existingIds, ...state.skippedToday]);
+        if (!t) break;
+        state.todayTasks.push(t);
+        existingIds.push(t.id);
+      }
+      save();
+    }
+
+    // Рендер контейнера
+    const container = document.getElementById("tasksContainer");
+    container.innerHTML = "";
+
+    if (state.todayTasks.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center"><div class="task-title">Пока нет доступных дел 😢</div><div class="task-tag">Добавь свои дела или выбери интересы</div></div>`;
+    } else {
+      state.todayTasks.forEach((task, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-label">Дело дня ${idx + 1} из ${state.todayTasks.length}</div>
+          <div class="task-title">${task.text}</div>
+          <div class="task-tag">${task.tag}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" data-act="done" data-idx="${idx}">✅ Сделала!</button>
+            <div class="row">
+              <button class="btn btn-ghost" data-act="skip" data-idx="${idx}">🔄 Пропустить</button>
+              <button class="btn btn-danger" data-act="hide" data-idx="${idx}">🚫 Не показывать</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-act="done"]').onclick = () => doneTask(idx);
+        card.querySelector('[data-act="skip"]').onclick = () => skipTask(idx);
+        card.querySelector('[data-act="hide"]').onclick = () => hideTask(idx);
+        container.appendChild(card);
+      });
+    }
+
+    // Счётчик выполненных
+    document.getElementById("doneCount").textContent = `Сегодня выполнено: ${state.doneToday}`;
+
+    // Дата
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+
+    // Серия
+    const streakBox = document.getElementById("streakBox");
+    if (state.streak > 0) {
+      streakBox.innerHTML = `<span class="streak-badge">🔥 Серия: ${state.streak} ${pluralDays(state.streak)}</span>`;
+    } else {
+      streakBox.innerHTML = `<span class="streak-badge" style="background:#f7f2fb; color:#a493b8; box-shadow:none">🔥 Серия: 0 дней — начни сегодня!</span>`;
+    }
+  } catch (e) {
+    console.error(e);
+    document.getElementById("tasksContainer").innerHTML = `<div class="card" style="text-align:center"><div class="task-title">Ошибка, обнови страницу</div></div>`;
   }
-
-  const task = state.currentTask;
-  const titleEl = document.getElementById("taskTitle");
-  const tagEl = document.getElementById("taskTag");
-
-  if (!task) {
-    titleEl.textContent = "Пока нет доступных дел 😢";
-    tagEl.textContent = "Добавь свои дела или выбери интересы";
-  } else {
-    titleEl.textContent = task.text;
-    tagEl.textContent = task.tag;
-  }
-
-  document.getElementById("doneCount").textContent = `Сегодня выполнено: ${state.doneToday}`;
-  document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
 }
 
-function skipTask() {
-  if (!state.currentTask) return;
-  state.skippedToday.push(state.currentTask.id);
-  state.currentTask = pickRandomTask(state.currentTask.id);
-  save();
-  renderToday();
-  showToast("🔄 Ищем другое дело...");
-  tg.HapticFeedback?.impactOccurred("light");
+function pluralDays(n) {
+  if (n % 10 === 1 && n % 100 !== 11) return "день";
+  if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return "дня";
+  return "дней";
 }
 
-function hideTask() {
-  if (!state.currentTask) return;
-  state.hidden.push(state.currentTask.id);
-  state.currentTask = pickRandomTask(state.currentTask.id);
-  save();
-  renderToday();
-  showToast("🚫 Больше не покажем это дело");
-  tg.HapticFeedback?.notificationOccurred("warning");
-}
-
-function doneTask() {
-  if (!state.currentTask) return;
+/* ============ ДЕЙСТВИЯ С ЗАДАЧАМИ ============ */
+function doneTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
   state.doneToday++;
-  const oldId = state.currentTask.id;
-  state.currentTask = pickRandomTask(oldId);
-  save();
-  renderToday();
+
+  // Обновляем серию
+  const d = today();
+  if (state.lastActiveDate !== d) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (state.lastActiveDate === yesterday) {
+      state.streak++;
+    } else {
+      state.streak = 1;
+    }
+    state.lastActiveDate = d;
+  }
+
+  // Заменяем на новую задачу
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
   showToast("🎉 Молодец! Дело сделано");
   tg.HapticFeedback?.notificationOccurred("success");
 }
 
-/* ---------- Свои дела ---------- */
+function skipTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
+  state.skippedToday.push(oldTask.id);
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
+  showToast("🔄 Ищем другое дело...");
+  tg.HapticFeedback?.impactOccurred("light");
+}
+
+function hideTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
+  state.hidden.push(oldTask.id);
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
+  showToast("🚫 Больше не покажем");
+  tg.HapticFeedback?.notificationOccurred("warning");
+}
+
+  <!-- =============== МОИ ДЕЛА =============== -->
+  <div id="page-custom" class="page">
+    <div class="top"><div class="title">Мои дела ✏️</div></div>
+    <div class="form">
+      <input id="customInput" placeholder="Например: выпить чай..." maxlength="80" />
+      <button id="addCustomBtn">+</button>
+    </div>
+    <div class="list" id="customList"></div>
+  </div>
+
+  <!-- =============== СПИСОК ДЕЛ (основа) =============== -->
+  <div id="page-list" class="page">
+    <div class="top"><div class="title">Список дел 📋</div></div>
+    <div class="form">
+      <input id="todoInput" placeholder="Название дела..." maxlength="80" />
+      <button id="addTodoBtn">+</button>
+    </div>
+    <div class="list" id="todoList"></div>
+    <div class="empty-msg" id="todoEmpty">Пока пусто. Добавь первое дело!</div>
+  </div>
+
+  <!-- =============== ПРИВЫЧКИ =============== -->
+  <div id="page-habits" class="page">
+    <div class="top"><div class="title">Привычки 🌱</div></div>
+    <div class="form">
+      <input id="habitInput" placeholder="Например: 10 минут растяжки" maxlength="80" />
+      <button id="addHabitBtn">+</button>
+    </div>
+    <div class="list" id="habitList"></div>
+  </div>
+
+  <!-- =============== ИНТЕРЕСЫ =============== -->
+  <div id="page-interests" class="page">
+    <div class="top"><div class="title">Интересы 💫</div></div>
+    <div style="font-size:13px; color:#a493b8; margin-bottom:12px">
+      Выбери темы — из них будут подбираться дела дня
+    </div>
+    <div class="chips" id="interestChips"></div>
+  </div>
+
+  <!-- =============== НИЖНЯЯ НАВИГАЦИЯ =============== -->
+  <div class="nav">
+    <button class="nav-btn active" data-page="today"><span class="nav-icon">🌸</span>Сегодня</button>
+    <button class="nav-btn" data-page="list"><span class="nav-icon">📋</span>Список</button>
+    <button class="nav-btn" data-page="custom"><span class="nav-icon">✏️</span>Мои дела</button>
+    <button class="nav-btn" data-page="habits"><span class="nav-icon">🌱</span>Привычки</button>
+    <button class="nav-btn" data-page="interests"><span class="nav-icon">💫</span>Интересы</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- =============== МОДАЛКА НАСТРОЕК =============== -->
+<div id="settingsModal" style="display:none; position:fixed; inset:0; background:rgba(74,63,90,0.5); z-index:500; align-items:flex-end;">
+  <div style="background:#fff; width:100%; max-height:85vh; overflow-y:auto; border-radius:24px 24px 0 0; padding:20px; max-width:520px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div style="font-size:18px; font-weight:800; color:#ff7eb3;">Настройки ⚙️</div>
+      <button id="closeSettings" style="border:none; background:#f7f2fb; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; color:#7a6b91;">✕</button>
+    </div>
+
+    <div class="settings-box">
+      <div class="settings-row">
+        <span>Дел на сегодня</span>
+        <div class="settings-options" id="countOptions">
+          <button class="opt-btn" data-n="1">1</button>
+          <button class="opt-btn" data-n="2">2</button>
+          <button class="opt-btn" data-n="3">3</button>
+          <button class="opt-btn" data-n="4">4</button>
+          <button class="opt-btn" data-n="5">5</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-box">
+      <div class="settings-row">
+        <span>🔔 Напоминание</span>
+        <input type="time" id="reminderTime" value="10:00"
+          style="border:none; background:#f7f2fb; border-radius:12px; padding:8px 12px; font-size:14px; color:#4a3f5a; font-weight:600;" />
+      </div>
+      <div style="font-size:11px; color:#a493b8; margin-top:8px; line-height:1.4;">
+        Время сохраняется. Для реальных уведомлений из Telegram нужен серверный код бота — сделаем в следующем шаге.
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="saveSettings" style="width:100%; margin-top:8px;">Сохранить</button>
+  </div>
+</div>
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready(); tg.expand();
+
+/* ============ ИНТЕРЕСЫ И ДЕЛА ============ */
+const INTERESTS = {
+  communication: { name: "Общение 💬", tasks: ["Написать старому другу", "Позвонить близкому человеку", "Отправить кому-то приятное сообщение", "Спросить у знакомого, как его дела"] },
+  videogames:    { name: "Видеоигры 🎮", tasks: ["Пройти один уровень в любимой игре", "Попробовать новую демо-игру", "Поиграть 15 минут без спешки", "Найти новую игру в подборке"] },
+  learning:      { name: "Изучение нового ✨", tasks: ["Узнать один интересный факт", "Попробовать новый вид спорта/хобби (10 мин)", "Прочитать статью о новой теме", "Посмотреть короткое видео о новом хобби"] },
+  cleaning:      { name: "Уборка 🧹", tasks: ["Убрать 5 минут в одной зоне", "Протереть полки от пыли", "Разобрать одну полку", "Вымыть посуду сразу после еды"] },
+  food:          { name: "Питание 🥗", tasks: ["Выпить стакан воды", "Съесть фрукт или овощ", "Приготовить что-то новое", "Позавтракать без телефона"] },
+  sport:         { name: "Спорт 🏃‍♀️", tasks: ["Сделать 20 приседаний", "Пройти 2000 шагов", "Потянуться 5 минут", "Станцевать под любимую песню"] },
+  study:         { name: "Учёба 📚", tasks: ["Прочитать 5 страниц книги", "Выучить 5 новых слов", "Записать 3 идеи в заметки", "Повторить материал 10 минут"] },
+  money:         { name: "Деньги 💰", tasks: ["Записать расходы за день", "Проверить баланс", "Отложить небольшую сумму", "Отказаться от одной лишней покупки"] },
+  creativity:    { name: "Творчество 🎨", tasks: ["Нарисовать что-то за 5 минут", "Сфотографировать красивый момент", "Придумать короткий стих", "Сделать коллаж из фото"] },
+  random:        { name: "Случайные дела 🎲", tasks: ["Пойти новой дорогой домой", "Выпить новый напиток", "Послушать новый жанр музыки", "Поменять что-то в интерьере"] },
+  health:        { name: "Здоровье 💚", tasks: ["Сделать маску для лица", "Полежать 5 минут с закрытыми глазами", "Выпить витамины", "Написать себе комплимент"] },
+};
+
+/* ============ СОСТОЯНИЕ ============ */
+const defaultState = {
+  interests: Object.keys(INTERESTS),
+  custom: [],
+  todoList: [],           // список дел (основа)
+  hidden: [],
+  skippedToday: [],
+  todayTasks: [],         // массив текущих задач {id, text, tag}
+  currentDate: null,
+  doneToday: 0,
+  dailyCount: 3,          // 1-5 дел на сегодня
+  reminderTime: "10:00",
+  streak: 0,
+  lastActiveDate: null,
+  habits: [],
+};
+let state = load();
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem("onestep_state2") || "null");
+    if (s && s.interests) return { ...defaultState, ...s };
+  } catch(e) {}
+  return { ...defaultState };
+}
+function save() { localStorage.setItem("onestep_state2", JSON.stringify(state)); }
+function today() { return new Date().toISOString().slice(0,10); }
+
+/* ============ ТОСТЫ ============ */
+function showToast(text) {
+  const t = document.getElementById("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ============ ПУЛ ЗАДАЧ ============ */
+function allAvailableTasks() {
+  const pool = [];
+  for (const key of state.interests) {
+    const group = INTERESTS[key];
+    if (!group) continue;
+    group.tasks.forEach(text => {
+      const id = "int:" + key + ":" + text;
+      if (!state.hidden.includes(id)) pool.push({ id, text, tag: group.name });
+    });
+  }
+  state.custom.forEach(c => {
+    const id = "custom:" + c.id;
+    if (!state.hidden.includes(id)) pool.push({ id, text: c.text, tag: "Моё дело ✏️" });
+  });
+  return pool;
+}
+
+function pickRandomTask(excludeIds = []) {
+  const pool = allAvailableTasks();
+  let filtered = pool.filter(t => !excludeIds.includes(t.id));
+  if (filtered.length === 0) filtered = pool;
+  if (filtered.length === 0) return null;
+  return filtered[Math.floor(Math.random() * filtered.length)];
+}
+
+/* ============ ЕЖЕДНЕВНЫЙ СБРОС + СЕРИЯ ============ */
+function checkNewDay() {
+  const d = today();
+  if (state.currentDate !== d) {
+    // серия: если вчера было выполнено хотя бы 1 дело — сохраняем, иначе сбрасываем
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (state.currentDate && state.currentDate !== yesterday && state.doneToday === 0) {
+      // Пропущен день — сброс серии
+      if (state.lastActiveDate && state.lastActiveDate !== yesterday && state.lastActiveDate !== state.currentDate) {
+        state.streak = 0;
+      }
+    }
+    state.currentDate = d;
+    state.doneToday = 0;
+    state.skippedToday = [];
+    state.todayTasks = [];
+    save();
+  }
+}
+
+/* ============ РЕНДЕР СЕГОДНЯ ============ */
+function renderToday() {
+  try {
+    checkNewDay();
+
+    // Заполняем задачи на сегодня
+    const need = state.dailyCount - state.todayTasks.length;
+    if (state.todayTasks.length < state.dailyCount) {
+      const existingIds = state.todayTasks.map(t => t.id);
+      for (let i = 0; i < need; i++) {
+        const t = pickRandomTask([...existingIds, ...state.skippedToday]);
+        if (!t) break;
+        state.todayTasks.push(t);
+        existingIds.push(t.id);
+      }
+      save();
+    }
+
+    // Рендер контейнера
+    const container = document.getElementById("tasksContainer");
+    container.innerHTML = "";
+
+    if (state.todayTasks.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center"><div class="task-title">Пока нет доступных дел 😢</div><div class="task-tag">Добавь свои дела или выбери интересы</div></div>`;
+    } else {
+      state.todayTasks.forEach((task, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-label">Дело дня ${idx + 1} из ${state.todayTasks.length}</div>
+          <div class="task-title">${task.text}</div>
+          <div class="task-tag">${task.tag}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" data-act="done" data-idx="${idx}">✅ Сделала!</button>
+            <div class="row">
+              <button class="btn btn-ghost" data-act="skip" data-idx="${idx}">🔄 Пропустить</button>
+              <button class="btn btn-danger" data-act="hide" data-idx="${idx}">🚫 Не показывать</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-act="done"]').onclick = () => doneTask(idx);
+        card.querySelector('[data-act="skip"]').onclick = () => skipTask(idx);
+        card.querySelector('[data-act="hide"]').onclick = () => hideTask(idx);
+        container.appendChild(card);
+      });
+    }
+
+    // Счётчик выполненных
+    document.getElementById("doneCount").textContent = `Сегодня выполнено: ${state.doneToday}`;
+
+    // Дата
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+
+    // Серия
+    const streakBox = document.getElementById("streakBox");
+    if (state.streak > 0) {
+      streakBox.innerHTML = `<span class="streak-badge">🔥 Серия: ${state.streak} ${pluralDays(state.streak)}</span>`;
+    } else {
+      streakBox.innerHTML = `<span class="streak-badge" style="background:#f7f2fb; color:#a493b8; box-shadow:none">🔥 Серия: 0 дней — начни сегодня!</span>`;
+    }
+  } catch (e) {
+    console.error(e);
+    document.getElementById("tasksContainer").innerHTML = `<div class="card" style="text-align:center"><div class="task-title">Ошибка, обнови страницу</div></div>`;
+  }
+}
+function pluralDays(n) {
+  if (n % 10 === 1 && n % 100 !== 11) return "день";
+  if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return "дня";
+  return "дней";
+}
+
+/* ============ ДЕЙСТВИЯ С ЗАДАЧАМИ ============ */
+function doneTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
+  state.doneToday++;
+
+  // Обновляем серию
+  const d = today();
+  if (state.lastActiveDate !== d) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    if (state.lastActiveDate === yesterday) {
+      state.streak++;
+    } else {
+      state.streak = 1;
+    }
+    state.lastActiveDate = d;
+  }
+
+  // Заменяем на новую задачу
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
+  showToast("🎉 Молодец! Дело сделано");
+  tg.HapticFeedback?.notificationOccurred("success");
+}
+
+function skipTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
+  state.skippedToday.push(oldTask.id);
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
+  showToast("🔄 Ищем другое дело...");
+  tg.HapticFeedback?.impactOccurred("light");
+}
+
+function hideTask(idx) {
+  const oldTask = state.todayTasks[idx];
+  if (!oldTask) return;
+  state.hidden.push(oldTask.id);
+  const excludeIds = state.todayTasks.map(t => t.id).concat(state.skippedToday);
+  const newTask = pickRandomTask(excludeIds);
+  if (newTask) state.todayTasks[idx] = newTask;
+  else state.todayTasks.splice(idx, 1);
+
+  save(); renderToday();
+  showToast("🚫 Больше не покажем");
+  tg.HapticFeedback?.notificationOccurred("warning");
+}
+
+/* ============ МОИ ДЕЛА ============ */
 function renderCustom() {
   const list = document.getElementById("customList");
   list.innerHTML = "";
   if (state.custom.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:20px; color:#a493b8; font-size:13px">Пока нет своих дел. Добавь первое! ✏️</div>`;
+    list.innerHTML = `<div class="empty-msg">Пока нет своих дел. Добавь первое! ✏️</div>`;
     return;
   }
   state.custom.forEach(c => {
     const el = document.createElement("div");
     el.className = "item";
     el.innerHTML = `<div class="item-text">${c.text}</div>
-      <button class="item-btn del" data-id="${c.id}">Удалить</button>`;
+      <button class="item-btn del">Удалить</button>`;
     el.querySelector(".del").onclick = () => {
       state.custom = state.custom.filter(x => x.id !== c.id);
       save(); renderCustom();
@@ -380,12 +812,60 @@ function addCustom() {
   showToast("Добавлено ✨");
 }
 
-/* ---------- Привычки ---------- */
+/* ============ СПИСОК ДЕЛ (основа) ============ */
+function renderTodo() {
+  const list = document.getElementById("todoList");
+  const empty = document.getElementById("todoEmpty");
+  list.innerHTML = "";
+
+  if (state.todoList.length === 0) {
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  state.todoList.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "item";
+    const done = item.done ? "done" : "";
+    el.innerHTML = `
+      <div style="flex:1">
+        <div class="item-text" style="${item.done ? 'text-decoration:line-through; opacity:0.6' : ''}">${item.text}</div>
+        <div class="item-sub">${item.done ? 'Выполнено' : 'В списке'}</div>
+      </div>
+      <div style="display:flex; gap:6px">
+        <button class="item-btn ${done}" data-act="toggle">${item.done ? '↩️' : '✅'}</button>
+        <button class="item-btn del" data-act="del">✕</button>
+      </div>
+    `;
+    el.querySelector('[data-act="toggle"]').onclick = () => {
+      item.done = !item.done;
+      save(); renderTodo();
+    };
+    el.querySelector('[data-act="del"]').onclick = () => {
+      state.todoList = state.todoList.filter(x => x.id !== item.id);
+      save(); renderTodo();
+    };
+    list.appendChild(el);
+  });
+}
+
+function addTodo() {
+  const inp = document.getElementById("todoInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  state.todoList.push({ id: Date.now(), text, done: false });
+  inp.value = "";
+  save(); renderTodo();
+  showToast("Добавлено в список 📋");
+}
+
+/* ============ ПРИВЫЧКИ ============ */
 function renderHabits() {
   const list = document.getElementById("habitList");
   list.innerHTML = "";
   if (state.habits.length === 0) {
-    list.innerHTML = `<div style="text-align:center; padding:20px; color:#a493b8; font-size:13px">Пока нет привычек. Создай первую 🌱</div>`;
+    list.innerHTML = `<div class="empty-msg">Пока нет привычек. Создай первую 🌱</div>`;
     return;
   }
   state.habits.forEach(h => {
@@ -402,10 +882,7 @@ function renderHabits() {
         <button class="item-btn del" data-act="del">✕</button>
       </div>`;
     el.querySelector('[data-act="done"]').onclick = () => {
-      if (h.lastDone === today()) {
-        showToast("Уже отмечено сегодня 🌸");
-        return;
-      }
+      if (h.lastDone === today()) { showToast("Уже отмечено сегодня 🌸"); return; }
       const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
       h.streak = (h.lastDone === yesterday) ? (h.streak + 1) : 1;
       h.lastDone = today();
@@ -431,7 +908,7 @@ function addHabit() {
   showToast("Привычка создана 🌱");
 }
 
-/* ---------- Интересы ---------- */
+/* ============ ИНТЕРЕСЫ ============ */
 function renderInterests() {
   const wrap = document.getElementById("interestChips");
   wrap.innerHTML = "";
@@ -446,17 +923,52 @@ function renderInterests() {
         state.interests.push(key);
       }
       save(); renderInterests();
-      // Обновим текущее дело, если оно из убранной категории
-      if (state.currentTask && state.currentTask.id.startsWith("int:" + key)) {
-        state.currentTask = pickRandomTask();
-        save(); renderToday();
-      }
+      // Обновим задачи, если они из убранной категории
+      state.todayTasks = state.todayTasks.filter(t => !t.id.startsWith("int:" + key + ":"));
+      save(); renderToday();
     };
     wrap.appendChild(chip);
   });
 }
 
-/* ---------- Навигация ---------- */
+/* ============ МОДАЛКА НАСТРОЕК ============ */
+const settingsModal = document.getElementById("settingsModal");
+
+function openSettings() {
+  settingsModal.style.display = "flex";
+  // Установить активную опцию
+  document.querySelectorAll("#countOptions .opt-btn").forEach(b => {
+    b.classList.toggle("active", parseInt(b.dataset.n) === state.dailyCount);
+  });
+  document.getElementById("reminderTime").value = state.reminderTime || "10:00";
+}
+
+function closeSettings() { settingsModal.style.display = "none"; }
+
+document.getElementById("openSettings").onclick = openSettings;
+document.getElementById("closeSettings").onclick = closeSettings;
+settingsModal.addEventListener("click", e => {
+  if (e.target === settingsModal) closeSettings();
+});
+
+document.querySelectorAll("#countOptions .opt-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#countOptions .opt-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+  };
+});
+
+document.getElementById("saveSettings").onclick = () => {
+  const activeBtn = document.querySelector("#countOptions .opt-btn.active");
+  const newCount = activeBtn ? parseInt(activeBtn.dataset.n) : state.dailyCount;
+  state.dailyCount = newCount;
+  state.reminderTime = document.getElementById("reminderTime").value || "10:00";
+  save();
+  closeSettings();
+  renderToday();
+  showToast(`Сохранено ⚙️ (${newCount} дел в день)`);
+};
+/* ============ НАВИГАЦИЯ ============ */
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -467,20 +979,21 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     if (btn.dataset.page === "habits") renderHabits();
     if (btn.dataset.page === "interests") renderInterests();
     if (btn.dataset.page === "today") renderToday();
+    if (btn.dataset.page === "list") renderTodo();
   };
 });
 
-/* ---------- Старт ---------- */
-document.getElementById("btnSkip").onclick = skipTask;
-document.getElementById("btnHide").onclick = hideTask;
-document.getElementById("btnDone").onclick = doneTask;
+/* ============ СТАРТ ============ */
 document.getElementById("addCustomBtn").onclick = addCustom;
 document.getElementById("addHabitBtn").onclick = addHabit;
+document.getElementById("addTodoBtn").onclick = addTodo;
 document.getElementById("customInput").addEventListener("keypress", e => { if (e.key === "Enter") addCustom(); });
 document.getElementById("habitInput").addEventListener("keypress", e => { if (e.key === "Enter") addHabit(); });
+document.getElementById("todoInput").addEventListener("keypress", e => { if (e.key === "Enter") addTodo(); });
 
 renderToday();
 renderCustom();
+renderTodo();
 renderHabits();
 renderInterests();
 </script>
