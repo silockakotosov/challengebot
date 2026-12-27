@@ -1,363 +1,130 @@
-<!DOCTYPE html><html lang=ru><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Дела на сегодня</title><style>
-<link rel="icon" href="https://i.pinimg.com/736x/7f/ce/2d/7fce2dbd751fcd8a973cd9282da6a795.jpg">
-<link rel="apple-touch-icon" href="https://i.pinimg.com/736x/7f/ce/2d/7fce2dbd751fcd8a973cd9282da6a795.jpg">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дела на сегодня</title>
+<link rel="icon" href="https://i.postimg.cc/RhhK6P3H/7fce2dbd751fcd8a973cd9282da6a795.jpg">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/RhhK6P3H/7fce2dbd751fcd8a973cd9282da6a795.jpg">
 <meta name="theme-color" content="#ffe9f2">
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,sans-serif;background:linear-gradient(180deg,#ffe9f2,#e9f4ff);min-height:100vh;color:#4a3f5a;padding:16px 16px 90px}
-h1{font-size:22px;color:#ff7eb3;margin-bottom:4px}
-.date{font-size:12px;color:#a493b8;margin-bottom:10px}
-.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(255,182,213,.3);transition:.3s}
-.card.done{background:#f0fff6;border:2px solid #b8ecc9}
-.lbl{font-size:11px;color:#a493b8;text-transform:uppercase;margin-bottom:6px}
-.ttl{font-size:19px;font-weight:700;margin-bottom:6px}
-.card.done .ttl{text-decoration:line-through;opacity:.65}
-.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:9px;background:#fff0f7;color:#ff7eb3;font-weight:600;margin-bottom:10px}
-.btn{border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;width:100%}
-.p{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
-.g{background:#f7f2fb;color:#7a6b91}
-.r{background:#fff0f0;color:#e05a5a}
-.done-btn{background:#e6fff0;color:#3ba55d;border:2px solid #b8ecc9}
-.row{display:flex;gap:8px;margin-top:8px}
-.row .btn{flex:1}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 4px;box-shadow:0 -4px 16px rgba(255,182,213,.3);border-radius:18px 18px 0 0;z-index:99}
-.nb{border:none;background:none;font-size:10px;color:#a493b8;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;padding:4px 8px;border-radius:10px;cursor:pointer}
-.nb.act{color:#ff7eb3;background:#fff0f7}
-.ni{font-size:18px}
-.page{display:none}.page.act{display:block}
-.item{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(255,182,213,.2);cursor:pointer}
-.it{font-size:13px;font-weight:600}
-.ib{border:none;background:#fff0f7;color:#ff7eb3;font-weight:700;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer}
-.ib.d{background:#e6fff0;color:#3ba55d}
-.ib.x{background:#fff0f0;color:#e05a5a}
-.form{display:flex;gap:6px;margin-bottom:12px;align-items:flex-start}
-.form textarea{flex:1;border:none;border-radius:12px;padding:11px;font-size:13px;outline:none;box-shadow:0 3px 10px rgba(255,182,213,.2);resize:vertical;min-height:80px;font-family:inherit}
-.form button{border:none;background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff;border-radius:12px;padding:0 16px;font-size:18px;font-weight:700;cursor:pointer;height:44px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:9px 12px;border-radius:12px;background:#fff;font-size:12px;font-weight:600;color:#7a6b91;cursor:pointer;box-shadow:0 3px 10px rgba(255,182,213,.2)}
-.chip.on{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
-.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,60px);background:#4a3f5a;color:#fff;padding:9px 18px;border-radius:14px;font-size:12px;opacity:0;transition:.3s;pointer-events:none;z-index:999}
-.toast.on{transform:translate(-50%,0);opacity:1}
-.streak{display:inline-block;background:linear-gradient(135deg,#ffb347,#ffcc70);color:#fff;font-weight:700;font-size:12px;padding:7px 12px;border-radius:12px;margin-bottom:10px}
-.modal{display:none;position:fixed;inset:0;background:rgba(74,63,90,.5);z-index:500;align-items:flex-end}
-.modal.on{display:flex}
-.mbox{background:#fff;width:100%;max-height:80vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px;max-width:520px;margin:0 auto}
-.mrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-weight:600;font-size:14px}
-.opt{display:flex;gap:5px}
-.ob{border:none;width:32px;height:32px;border-radius:9px;background:#f7f2fb;color:#7a6b91;font-weight:700;font-size:13px;cursor:pointer}
-.ob.on{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
-.empty{text-align:center;padding:20px;color:#a493b8;font-size:12px}
-.sec-title{font-size:15px;font-weight:800;color:#ff7eb3;margin:18px 0 8px}
-.sec-title:first-child{margin-top:4px}
-.list-item{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 3px 10px rgba(255,182,213,.2);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.list-item.hidden-task{background:#f5f1f8;opacity:.78}
-.list-item .li-main{flex:1;min-width:0}
-.list-item .li-text{font-size:13px;font-weight:600;line-height:1.3;word-break:break-word}
-.list-item.hidden-task .li-text{text-decoration:line-through;color:#8f83a3}
-.list-item .li-tag{display:inline-block;margin-top:5px;font-size:10px;padding:2px 8px;border-radius:8px;background:#fff0f7;color:#ff7eb3;font-weight:600}
-.list-item.hidden-task .li-tag{background:#ece6f2;color:#9a8cb0}
-.counter-note{font-size:12px;color:#a493b8;margin-bottom:8px}
-.edit-input{border:none;background:#f7f2fb;border-radius:12px;padding:11px;font-size:14px;width:100%;margin-bottom:10px;outline:none;font-family:inherit}
-.edit-label{font-size:11px;color:#a493b8;text-transform:uppercase;margin:8px 0 6px;font-weight:700}
-.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.cat-chip{padding:8px 12px;border-radius:10px;background:#f7f2fb;font-size:12px;font-weight:600;color:#7a6b91;cursor:pointer}
-.cat-chip.on{background:linear-gradient(135deg,#ff7eb3,#ff9ec4);color:#fff}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<div id=p-today class="page act">
-<h1>Дела на сегодня</h1><div class=date id=dt></div>
-<div id=streak></div>
-<div id=tasks></div>
-<div class=card style="text-align:center;padding:10px"><div style="font-size:12px;color:#a493b8" id=done>Сегодня выполнено: 0</div></div>
-<button class="btn g" id=openSet>⚙️ Настроить количество дел и напоминания</button>
+<div id="p-today" class="page act">
+  <h1>Дела на сегодня</h1>
+  <div class="date" id="dt"></div>
+  <div id="streak"></div>
+  <div id="tasks"></div>
+  <div class="card" style="text-align:center;padding:10px">
+    <div style="font-size:12px;color:#a493b8" id="done">Сегодня выполнено: 0</div>
+  </div>
+  <div class="habits-box" id="habitsBox">
+    <h3>🌱 Привычки <span>открыть все →</span></h3>
+    <div id="habitsMini"></div>
+  </div>
+  <button class="btn g" id="openSet">⚙️ Настроить количество дел и напоминания</button>
 </div>
 
-<div id=p-list class=page>
-<h1>Список дел 📋</h1>
-<div class=counter-note id=listNote></div>
-<div id=todoList></div>
+<div id="p-list" class="page">
+  <h1>Список дел 📋</h1>
+  <div class="counter-note" id="listNote"></div>
+  <div id="todoList"></div>
 </div>
 
-<div id=p-custom class=page>
-<h1>Мои дела ✏️</h1>
-<div style="font-size:12px;color:#a493b8;margin-bottom:8px">Пиши по одному делу на строку. Категорию можно присвоить потом — тапни по делу.</div>
-<div class=form><textarea id=custIn placeholder="Дело 1&#10;Дело 2&#10;Дело 3"></textarea><button id=custAdd>+</button></div>
-<div id=custList></div>
+<div id="p-custom" class="page">
+  <h1>Мои дела ✏️</h1>
+  <div style="font-size:12px;color:#a493b8;margin-bottom:8px">Пиши по одному делу на строку. Долгий тап — редактировать.</div>
+  <div class="form">
+    <textarea id="custIn" placeholder="Дело 1&#10;Дело 2&#10;Дело 3"></textarea>
+    <button id="custAdd">+</button>
+  </div>
+  <div id="custList"></div>
 </div>
 
-<div id=p-habits class=page>
-<h1>Привычки 🌱</h1>
-<div class=form><input id=habIn placeholder="Новая привычка..." style="flex:1;border:none;border-radius:12px;padding:11px;font-size:13px;outline:none;box-shadow:0 3px 10px rgba(255,182,213,.2)"><button id=habAdd>+</button></div>
-<div id=habList></div>
+<div id="p-habits" class="page">
+  <h1>Привычки 🌱</h1>
+  <div style="font-size:12px;color:#a493b8;margin-bottom:8px">Долгий тап по привычке — редактировать.</div>
+  <div class="form">
+    <input id="habIn" placeholder="Новая привычка...">
+    <button id="habAdd">+</button>
+  </div>
+  <div id="habList"></div>
 </div>
 
-<div id=p-interests class=page>
-<h1>Интересы 💫</h1>
-<div style="font-size:12px;color:#a493b8;margin-bottom:10px">Выбери темы для дел дня</div>
-<div class=chips id=chips></div>
+<div id="p-interests" class="page">
+  <h1>Интересы 💫</h1>
+  <div style="font-size:12px;color:#a493b8;margin-bottom:10px">Выбери темы для дел дня</div>
+  <div class="chips" id="chips"></div>
 </div>
 
-<div class=nav>
-<button class="nb act" data-p=today><span class=ni>🌸</span>Сегодня</button>
-<button class=nb data-p=list><span class=ni>📋</span>Список</button>
-<button class=nb data-p=custom><span class=ni>✏️</span>Мои дела</button>
-<button class=nb data-p=habits><span class=ni>🌱</span>Привычки</button>
-<button class=nb data-p=interests><span class=ni>💫</span>Интересы</button>
+<div class="nav">
+  <button class="nb act" data-p="today"><span class="ni">🌸</span>Сегодня</button>
+  <button class="nb" data-p="list"><span class="ni">📋</span>Список</button>
+  <button class="nb" data-p="custom"><span class="ni">✏️</span>Мои дела</button>
+  <button class="nb" data-p="habits"><span class="ni">🌱</span>Привычки</button>
+  <button class="nb" data-p="interests"><span class="ni">💫</span>Интересы</button>
 </div>
 
-<div class=toast id=toast></div>
+<div class="toast" id="toast"></div>
 
-<div class=modal id=modal><div class=mbox>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<div style="font-size:17px;font-weight:800;color:#ff7eb3">Настройки ⚙️</div>
-<button id=closeSet style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
-</div>
-<div class=card>
-<div class=mrow><span>Дел на сегодня</span><div class=opt id=opts>
-<button class=ob data-n=1>1</button><button class=ob data-n=2>2</button><button class=ob data-n=3>3</button><button class=ob data-n=4>4</button><button class=ob data-n=5>5</button>
-</div></div>
-</div>
-<div class=card>
-<div class=mrow><span>🔔 Время напоминания</span><input type=time id=remTime value="10:00" style="border:none;background:#f7f2fb;border-radius:10px;padding:7px 10px;font-weight:600"></div>
-<div style="font-size:10px;color:#a493b8;margin-top:6px">Время сохраняется в браузере.</div>
-</div>
-<button class="btn p" id=saveSet>Сохранить</button>
+<div class="modal" id="modal"><div class="mbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:17px;font-weight:800;color:#ff7eb3">Настройки ⚙️</div>
+    <button id="closeSet" style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
+  </div>
+  <div class="card">
+    <div class="mrow">
+      <span>Дел на сегодня</span>
+      <div class="opt" id="opts">
+        <button class="ob" data-n="1">1</button><button class="ob" data-n="2">2</button>
+        <button class="ob" data-n="3">3</button><button class="ob" data-n="4">4</button>
+        <button class="ob" data-n="5">5</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="mrow">
+      <span>🔔 Время напоминания</span>
+      <input type="time" id="remTime" value="10:00" style="border:none;background:#f7f2fb;border-radius:10px;padding:7px 10px;font-weight:600">
+    </div>
+    <div style="font-size:10px;color:#a493b8;margin-top:6px">Время сохраняется в браузере.</div>
+  </div>
+  <button class="btn p" id="saveSet">Сохранить</button>
 </div></div>
 
-<!-- Модалка редактирования своего дела -->
-<div class=modal id=editModal><div class=mbox>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<div style="font-size:17px;font-weight:800;color:#ff7eb3">Редактировать дело ✏️</div>
-<button id=closeEdit style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
-</div>
-<div class=edit-label>Текст дела</div>
-<input class=edit-input id=editText>
-<div class=edit-label>Категория</div>
-<div class=cat-chips id=editCats></div>
-<div class="row">
-  <button class="btn r" id=editDelete>🗑 Удалить</button>
-  <button class="btn p" id=editSave>Сохранить</button>
-</div>
+<div class="modal" id="editModal"><div class="mbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:17px;font-weight:800;color:#ff7eb3">Редактировать дело ✏️</div>
+    <button id="closeEdit" style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
+  </div>
+  <div class="edit-label" id="editKind">Дело из списка</div>
+  <input class="edit-input" id="editText">
+  <div id="editCatWrap">
+    <div class="edit-label">Категория</div>
+    <div class="cat-chips" id="editCats"></div>
+  </div>
+  <button class="btn g" id="editToHabit" style="margin-bottom:8px">🌱 Сделать привычкой</button>
+  <div class="row">
+    <button class="btn r" id="editDelete">🗑 Скрыть/Удалить</button>
+    <button class="btn p" id="editSave">Сохранить</button>
+  </div>
 </div></div>
 
-<script>
-const I={
-communication:{name:"Общение 💬",tasks:["Написать другу","Позвать друга на прогулку","Поговорить с бабушкой/дедушкой по телефону","Поговорить с мамой","Написать девушке"]},
-videogames:{name:"Видеоигры 🎮",tasks:["Скачать рандомный мод на майнкрафт","Поискать интересные игры в интернете","Устроить забег в дитто","Поиграть в геншин в коопе","Попробовать Off-peak","Попробовать Oneshot","Попробовать The Stanley Parable","Попробовать Va-11 Hall-A","Попробовать Slay the Princess","Попробовать Disco Elysium","Попробовать Enderal","Попробовать The Last Express","Попробовать Hypnospace Outlaw","Попробовать The Return of the Obra Dinn","Попробовать Her Story","Попробовать Florence","Попробовать Rusty Lake: Roots"]},
-learning:{name:"Изучение нового ✨",tasks:["Изучить случайный сайт с информацией в интернете и сделать короткий репортаж","Вязание","Вышивание","Рисование по номерам","Научиться играть в шахматы","Раскраски","Лепка из глины/пластилина","Оригами","Пазлы","Алмазная мозаика","Плетение из бисера","Мыловарение","Свечеварение","Выращивание растений","Кулинарные эксперименты","Выпечка","Бумажный дневник","Буллет-джорнал","Каллиграфия","Изучение языков","Чтение книг","Аудиокниги","Подкасты","Составление плейлистов","Фотография на телефон","Монтаж коротких видео","Анонимный блог/канал","Написание рассказов","Стихи","Создание мемов","Изучение типологий","Логические задачи","Судоку","Кроссворды","Соло-настольные игры","3D-пазлы","Бумажное моделирование","Шитьё","Макраме","Валяние из шерсти","Декупаж","Скетчбук","Изучение астрономии","Коллекционирование","Онлайн-квесты"]},
-cleaning:{name:"Уборка 🧹",tasks:["Уборка в комнате","Проверить, есть ли поручения от мамы","Помыть посуду"]},
-food:{name:"Питание 🥗",tasks:["Приготовить новое блюдо","Сходить в магазин за полезными продуктами","Выпивать воду перед каждым приёмом пищи","Съесть салат","Отказаться от одного вредного продукта на день","Есть медленно и без телефона","Попробовать блюдо без сахара","Съесть суп или бульон"]},
-sport:{name:"Спорт 🏃",tasks:["Выйти на прогулку","Заняться пилатесом","Заняться растяжкой","Сделать зарядку","Сделать силовой комплекс бёрпи","После завершения каждого пункта в расписании делать 20 приседаний или отжиманий","Спуститься и подняться по лестнице","Попробовать научиться стойке на руках","Попробовать научиться кувыркам","Минуту стоять в планке","Минуту делать скручивания корпуса","Минуту прыгать на скакалке"]},
-study:{name:"Учёба 📚",tasks:["Разобрать одну тему по алгебре","Разобрать одну тему по геометрии","Разобрать одну тему по информатике","Разобрать одну тему по любому предмету на выбор","Заняться программированием","Подготовиться к ЕГЭ по математике (алгебра)","Подготовиться к ЕГЭ по математике (геометрия)","Подготовиться к ЕГЭ по информатике","Полчаса читать книгу из списка школьной литературы"]},
-money:{name:"Деньги 💰",tasks:["Занести доходы и расходы в ЛЕМ","Изучить инвестиционные возможности","Составить финансовый план на месяц","Пересмотреть цели для накоплений и убрать лишние, если они есть"]},
-creativity:{name:"Творчество 🎨",tasks:["Написать краткий гайд по любой из игр (одна механика)","Сделать мем","Нарисовать одного из персонажей","Записать таймлапс"]},
-health:{name:"Здоровье 💚",tasks:["Принять все таблетки","Поухаживать за кожей","Провести вечерний ритуал ухода за собой","Почистить зубы утром","Соблюдать комендантский час","Проветрить комнату три раза за день","Хотя бы один раз выйти на улицу"]},
-random:{name:"Случайные дела 🎲",tasks:["Переставить одну вещь в комнате","Выбросить одну ненужную вещь","Записать 3 хороших и 3 плохих вещи за сегодняшний день","Написать список из 10 желаний","Сфотографировать три вещи случайного цвета","Прочитать одну статью в Википедии о случайной стране","Составить список музыки для настроения","Полежать с закрытыми глазами","Посмотреть в окно 5 минут","Написать себе сообщение в будущее","Разобрать одну полку","Придумать новый ник/аватар","Навести порядок на рабочем столе (телефон/комп)","Ничего не делать 10 минут","Сходить до случайного адреса в своём районе","Приехать на любую станцию метро и там посидеть в кофейне","Устроить свидание с самой собой","Сходить в библиотеку"]}
-};
+<div class="modal" id="habitModal"><div class="mbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:17px;font-weight:800;color:#ff7eb3">Редактировать привычку 🌱</div>
+    <button id="closeHabit" style="border:none;background:#f7f2fb;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#7a6b91">✕</button>
+  </div>
+  <div class="edit-label">Название привычки</div>
+  <input class="edit-input" id="habitEditText">
+  <div class="row">
+    <button class="btn r" id="habitDelete">🗑 Удалить</button>
+    <button class="btn p" id="habitSave">Сохранить</button>
+  </div>
+</div></div>
 
-const D={interests:Object.keys(I),custom:[],hidden:[],skipped:[],todayTasks:[],curDate:null,dailyCount:3,reminder:"10:00",streak:0,lastActive:null,habits:[]};
-let S=load();
-function load(){try{const s=JSON.parse(localStorage.getItem("os6"));if(s&&s.interests)return{...D,...s}}catch(e){}return{...D}}
-function save(){try{localStorage.setItem("os6",JSON.stringify(S))}catch(e){}}
-function today(){return new Date().toISOString().slice(0,10)}
-function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove("on"),1800)}
-function plural(n){if(n%10==1&&n%100!=11)return"день";if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return"дня";return"дней"}
-
-function taskId(key,text){return "i:"+key+":"+text}
-function customTag(c){return c.cat && I[c.cat] ? I[c.cat].name : "Моё дело ✏️"}
-function pool(){const a=[];for(const k of S.interests){const g=I[k];if(!g)continue;g.tasks.forEach(t=>{const id=taskId(k,t);if(!S.hidden.includes(id))a.push({id,text:t,tag:g.name,key:k})})}S.custom.forEach(c=>{const id="c:"+c.id;if(!S.hidden.includes(id))a.push({id,text:c.text,tag:customTag(c),key:c.cat||"custom"})});return a}
-function pick(ex=[]){const a=pool();let f=a.filter(x=>!ex.includes(x.id));if(!f.length)f=a;if(!f.length)return null;return f[Math.floor(Math.random()*f.length)]}
-function checkDay(){const d=today();if(S.curDate!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(S.lastActive&&S.lastActive!==y&&S.lastActive!==S.curDate)S.streak=0;S.curDate=d;S.skipped=[];S.todayTasks=[];save()}}
-function doneCount(){return S.todayTasks.filter(t=>t&&t.done).length}
-
-function renderToday(){try{checkDay();const need=S.dailyCount-S.todayTasks.length;if(need>0){const ex=S.todayTasks.map(t=>t.id);for(let i=0;i<need;i++){const t=pick([...ex,...S.skipped]);if(!t)break;S.todayTasks.push({...t,done:false});ex.push(t.id)}save()}const c=document.getElementById("tasks");c.innerHTML="";if(!S.todayTasks.length){c.innerHTML='<div class=card style="text-align:center"><div class=ttl>Пока нет дел 😢</div></div>'}else{S.todayTasks.forEach((t,i)=>{const d=document.createElement("div");d.className="card"+(t.done?" done":"");d.innerHTML=`<div class=lbl>Дело ${i+1} из ${S.todayTasks.length}</div><div class=ttl>${t.text}</div><div class=tag>${t.tag}</div>${t.done?`<button class="btn done-btn" data-a=u data-i=${i}>↩️ Снять галочку</button>`:`<button class="btn p" data-a=d data-i=${i}>✅ Сделала!</button><div class=row><button class="btn g" data-a=s data-i=${i}>🔄 Пропустить</button><button class="btn r" data-a=h data-i=${i}>🚫 Не показывать</button></div>`}`;if(t.done){d.querySelector("[data-a=u]").onclick=()=>undoneTask(i)}else{d.querySelector("[data-a=d]").onclick=()=>doneTask(i);d.querySelector("[data-a=s]").onclick=()=>skipTask(i);d.querySelector("[data-a=h]").onclick=()=>hideTask(i)}c.appendChild(d)})}document.getElementById("done").textContent=`Сегодня выполнено: ${doneCount()} из ${S.dailyCount}`;document.getElementById("dt").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});const sb=document.getElementById("streak");sb.innerHTML=S.streak>0?`<span class=streak>🔥 Серия: ${S.streak} ${plural(S.streak)}</span>`:`<span class=streak style="background:#f7f2fb;color:#a493b8">🔥 Серия: 0 дней</span>`}catch(e){console.error(e)}}
-
-function doneTask(i){const t=S.todayTasks[i];if(!t||t.done)return;t.done=true;const d=today();if(S.lastActive!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.lastActive===y?S.streak+1:1;S.lastActive=d}save();renderToday();toast("🎉 Молодец! Дело в списке выполненных")}
-function undoneTask(i){const t=S.todayTasks[i];if(!t)return;t.done=false;if(doneCount()===0&&S.lastActive===today())S.streak=Math.max(0,S.streak-1);save();renderToday();toast("↩️ Галочка снята")}
-function skipTask(i){const t=S.todayTasks[i];if(!t||t.done)return;S.skipped.push(t.id);const ex=S.todayTasks.map(x=>x.id).concat(S.skipped);const n=pick(ex);if(n)S.todayTasks[i]={...n,done:false};else S.todayTasks.splice(i,1);save();renderToday();toast("🔄 Ищем другое...")}
-function hideTask(i){const t=S.todayTasks[i];if(!t||t.done)return;S.hidden.push(t.id);const ex=S.todayTasks.map(x=>x.id).concat(S.skipped);const n=pick(ex);if(n)S.todayTasks[i]={...n,done:false};else S.todayTasks.splice(i,1);save();renderToday();toast("🚫 Больше не покажем")}
-
-/* ================== СПИСОК ДЕЛ ================== */
-function renderTodo(){
-  const wrap=document.getElementById("todoList");
-  wrap.innerHTML="";
-  const totalBuiltin=Object.values(I).reduce((s,g)=>s+g.tasks.length,0);
-  const hiddenCount=S.hidden.length;
-  document.getElementById("listNote").textContent=`Всего дел: ${totalBuiltin+S.custom.length} · Скрыто: ${hiddenCount}`;
-
-  let hasActive=false;
-  // Встроенные разделы
-  Object.entries(I).forEach(([key,group])=>{
-    const activeTasks=group.tasks.filter(t=>!S.hidden.includes(taskId(key,t)));
-    const customInCat=S.custom.filter(c=>(c.cat===key)&&!S.hidden.includes("c:"+c.id));
-    if(!activeTasks.length && !customInCat.length)return;
-    hasActive=true;
-    const title=document.createElement("div");
-    title.className="sec-title";
-    title.textContent=group.name;
-    wrap.appendChild(title);
-    activeTasks.forEach(text=>{
-      const el=document.createElement("div");
-      el.className="list-item";
-      el.innerHTML=`<div class="li-main"><div class="li-text">${text}</div><div class="li-tag">${group.name}</div></div><button class="ib x" title="Скрыть">🚫</button>`;
-      el.querySelector(".x").onclick=()=>{const id=taskId(key,text);if(!S.hidden.includes(id))S.hidden.push(id);S.todayTasks=S.todayTasks.filter(t=>t.id!==id);save();renderTodo();renderToday();toast("🚫 Скрыто")};
-      wrap.appendChild(el);
-    });
-    customInCat.forEach(c=>{
-      const el=document.createElement("div");
-      el.className="list-item";
-      el.innerHTML=`<div class="li-main"><div class="li-text">${c.text}</div><div class="li-tag">${group.name} ✏️</div></div><button class="ib x">🚫</button>`;
-      el.querySelector(".x").onclick=()=>{const id="c:"+c.id;if(!S.hidden.includes(id))S.hidden.push(id);S.todayTasks=S.todayTasks.filter(t=>t.id!==id);save();renderTodo();renderToday();toast("🚫 Скрыто")};
-      wrap.appendChild(el);
-    });
-  });
-
-  // Свои без категории (актуальные)
-  const activeNoCat=S.custom.filter(c=>!c.cat && !S.hidden.includes("c:"+c.id));
-  if(activeNoCat.length){
-    hasActive=true;
-    const title=document.createElement("div");
-    title.className="sec-title";
-    title.textContent="Мои дела без категории ✏️";
-    wrap.appendChild(title);
-    activeNoCat.forEach(c=>{
-      const el=document.createElement("div");
-      el.className="list-item";
-      el.innerHTML=`<div class="li-main"><div class="li-text">${c.text}</div><div class="li-tag">Без категории</div></div><button class="ib x">🚫</button>`;
-      el.querySelector(".x").onclick=()=>{const id="c:"+c.id;if(!S.hidden.includes(id))S.hidden.push(id);S.todayTasks=S.todayTasks.filter(t=>t.id!==id);save();renderTodo();renderToday();toast("🚫 Скрыто")};
-      wrap.appendChild(el);
-    });
-  }
-
-  if(!hasActive) wrap.insertAdjacentHTML("beforeend",'<div class="empty">Все дела скрыты 😶</div>');
-
-  // Скрытые
-  if(hiddenCount>0){
-    const title=document.createElement("div");
-    title.className="sec-title";
-    title.style.marginTop="22px";
-    title.textContent="🚫 Скрытые дела (нажми ↩️, чтобы вернуть)";
-    wrap.appendChild(title);
-
-    Object.entries(I).forEach(([key,group])=>{
-      group.tasks.forEach(text=>{
-        const id=taskId(key,text);
-        if(!S.hidden.includes(id))return;
-        const el=document.createElement("div");
-        el.className="list-item hidden-task";
-        el.innerHTML=`<div class="li-main"><div class="li-text">${text}</div><div class="li-tag">${group.name}</div></div><button class="ib d">↩️</button>`;
-        el.querySelector(".d").onclick=()=>{S.hidden=S.hidden.filter(x=>x!==id);save();renderTodo();renderToday();toast("↩️ Дело возвращено")};
-        wrap.appendChild(el);
-      });
-    });
-    S.custom.forEach(c=>{
-      const id="c:"+c.id;
-      if(!S.hidden.includes(id))return;
-      const el=document.createElement("div");
-      el.className="list-item hidden-task";
-      el.innerHTML=`<div class="li-main"><div class="li-text">${c.text}</div><div class="li-tag">${customTag(c)}</div></div><button class="ib d">↩️</button>`;
-      el.querySelector(".d").onclick=()=>{S.hidden=S.hidden.filter(x=>x!==id);save();renderTodo();renderToday();toast("↩️ Дело возвращено")};
-      wrap.appendChild(el);
-    });
-  }
-}
-
-/* ================== МОИ ДЕЛА ================== */
-function renderCust(){
-  const l=document.getElementById("custList");
-  l.innerHTML="";
-  if(!S.custom.length){l.innerHTML='<div class=empty>Нет своих дел ✏️</div>';return}
-  S.custom.forEach(c=>{
-    const e=document.createElement("div");
-    e.className="item";
-    e.innerHTML=`<div style="flex:1"><div class=it>${c.text}</div><div style="font-size:10px;color:#ff7eb3;font-weight:600;margin-top:3px">${customTag(c)}</div></div><div style="font-size:11px;color:#a493b8">✏️</div>`;
-    e.onclick=()=>openEdit(c);
-    l.appendChild(e);
-  });
-}
-function addCust(){
-  const ta=document.getElementById("custIn");
-  const lines=ta.value.split("\n").map(x=>x.trim()).filter(x=>x.length>0);
-  if(!lines.length)return;
-  lines.forEach(text=>S.custom.push({id:Date.now()+Math.random(),text,cat:null}));
-  ta.value="";
-  save();renderCust();renderTodo();renderToday();
-  toast(lines.length>1?`Добавлено ${lines.length} дел ✨`:"Добавлено ✨");
-}
-
-/* ================== МОДАЛКА РЕДАКТИРОВАНИЯ ================== */
-let editingId=null;
-const editModal=document.getElementById("editModal");
-const editCats=document.getElementById("editCats");
-let selectedCat=null;
-
-function openEdit(c){
-  editingId=c.id;
-  selectedCat=c.cat||null;
-  document.getElementById("editText").value=c.text;
-  editCats.innerHTML="";
-  // Кнопка "Без категории"
-  const noCat=document.createElement("div");
-  noCat.className="cat-chip"+(selectedCat===null?" on":"");
-  noCat.textContent="Без категории";
-  noCat.onclick=()=>{selectedCat=null;refreshCatChips()};
-  editCats.appendChild(noCat);
-  Object.entries(I).forEach(([k,v])=>{
-    const chip=document.createElement("div");
-    chip.className="cat-chip"+(selectedCat===k?" on":"");
-    chip.textContent=v.name;
-    chip.onclick=()=>{selectedCat=k;refreshCatChips()};
-    editCats.appendChild(chip);
-  });
-  editModal.classList.add("on");
-}
-function refreshCatChips(){
-  Array.from(editCats.children).forEach((chip,idx)=>{
-    if(idx===0) chip.classList.toggle("on",selectedCat===null);
-    else{const key=Object.keys(I)[idx-1];chip.classList.toggle("on",selectedCat===key)}
-  });
-}
-document.getElementById("closeEdit").onclick=()=>editModal.classList.remove("on");
-editModal.onclick=e=>{if(e.target===editModal)editModal.classList.remove("on")};
-document.getElementById("editSave").onclick=()=>{
-  const c=S.custom.find(x=>x.id===editingId);
-  if(!c)return;
-  const newText=document.getElementById("editText").value.trim();
-  if(!newText){toast("Текст не может быть пустым");return}
-  c.text=newText;
-  c.cat=selectedCat;
-  save();editModal.classList.remove("on");
-  renderCust();renderTodo();renderToday();
-  toast("Сохранено ✏️");
-};
-document.getElementById("editDelete").onclick=()=>{
-  S.custom=S.custom.filter(x=>x.id!==editingId);
-  S.hidden=S.hidden.filter(x=>x!=="c:"+editingId);
-  save();editModal.classList.remove("on");
-  renderCust();renderTodo();renderToday();
-  toast("Удалено");
-};
-
-/* ================== ПРИВЫЧКИ ================== */
-function renderHabits(){const l=document.getElementById("habList");l.innerHTML="";if(!S.habits.length){l.innerHTML='<div class=empty>Привычек пока нет 🌱</div>';return}S.habits.forEach(h=>{const done=h.lastDone===today();const e=document.createElement("div");e.className="item";e.innerHTML=`<div><div class=it>${h.text}</div><div style="font-size:10px;color:#a493b8">🔥 ${h.streak} дн.</div></div><div style="display:flex;gap:5px"><button class="ib ${done?"d":""}" data-a=d>${done?"✅":"Отметить"}</button><button class="ib x" data-a=x>✕</button></div>`;e.querySelector("[data-a=d]").onclick=()=>{if(h.lastDone===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);h.streak=h.lastDone===y?h.streak+1:1;h.lastDone=today();save();renderHabits();toast(`🔥 ${h.streak} дн.`)};e.querySelector("[data-a=x]").onclick=()=>{S.habits=S.habits.filter(x=>x.id!==h.id);save();renderHabits()};l.appendChild(e)})}
-function addHabit(){const i=document.getElementById("habIn"),t=i.value.trim();if(!t)return;S.habits.push({id:Date.now(),text:t,lastDone:null,streak:0});i.value="";save();renderHabits();toast("Привычка создана 🌱")}
-
-/* ================== ИНТЕРЕСЫ ================== */
-function renderInt(){const w=document.getElementById("chips");w.innerHTML="";Object.entries(I).forEach(([k,v])=>{const c=document.createElement("div");c.className="chip"+(S.interests.includes(k)?" on":"");c.textContent=v.name;c.onclick=()=>{S.interests=S.interests.includes(k)?S.interests.filter(x=>x!==k):[...S.interests,k];save();renderInt();S.todayTasks=S.todayTasks.filter(t=>!t.id.startsWith("i:"+k+":"));save();renderToday();renderTodo()};w.appendChild(c)})}
-
-/* ================== НАСТРОЙКИ ================== */
-const modal=document.getElementById("modal");
-document.getElementById("openSet").onclick=()=>{modal.classList.add("on");document.querySelectorAll("#opts .ob").forEach(b=>b.classList.toggle("on",+b.dataset.n===S.dailyCount));document.getElementById("remTime").value=S.reminder||"10:00"};
-document.getElementById("closeSet").onclick=()=>modal.classList.remove("on");
-modal.onclick=e=>{if(e.target===modal)modal.classList.remove("on")};
-document.querySelectorAll("#opts .ob").forEach(b=>{b.onclick=()=>{document.querySelectorAll("#opts .ob").forEach(x=>x.classList.remove("on"));b.classList.add("on")}});
-document.getElementById("saveSet").onclick=()=>{const a=document.querySelector("#opts .ob.on");S.dailyCount=a?+a.dataset.n:S.dailyCount;S.reminder=document.getElementById("remTime").value||"10:00";save();modal.classList.remove("on");renderToday();toast("Сохранено ⚙️")};
-
-/* ================== НАВИГАЦИЯ ================== */
-document.querySelectorAll(".nb").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".nb").forEach(x=>x.classList.remove("act"));b.classList.add("act");document.querySelectorAll(".page").forEach(p=>p.classList.remove("act"));document.getElementById("p-"+b.dataset.p).classList.add("act");if(b.dataset.p==="today")renderToday();if(b.dataset.p==="list")renderTodo();if(b.dataset.p==="custom")renderCust();if(b.dataset.p==="habits")renderHabits();if(b.dataset.p==="interests")renderInt()}});
-
-document.getElementById("custAdd").onclick=addCust;
-document.getElementById("habAdd").onclick=addHabit;
-document.getElementById("habIn").addEventListener("keypress",e=>{if(e.key==="Enter")addHabit()});
-
-renderToday();renderCust();renderTodo();renderHabits();renderInt();
-</script></body></html>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
