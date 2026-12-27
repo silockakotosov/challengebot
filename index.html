@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дела на сегодня</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Comfortaa", sans-serif; background: linear-gradient(180deg, #ffe6f0 0%, #e8f4ff 100%); min-height: 100vh; color: #4a3f5a; overflow-x: hidden; }
+.app { padding: 16px; max-width: 500px; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 8px 24px rgba(255, 182, 213, 0.35); }
+.avatar { font-size: 48px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffd6e8, #d6e8ff); border-radius: 50%; animation: bounce 2s infinite ease-in-out; }
+.stats { display: flex; gap: 12px; flex: 1; justify-content: space-around; }
+.stat { display: flex; flex-direction: column; align-items: center; font-weight: 700; color: #ff7eb3; font-size: 20px; }
+.stat small { font-size: 10px; color: #a493b8; font-weight: 500; }
+main { margin-top: 16px; }
+.scene { position: relative; height: 260px; background: linear-gradient(180deg, #a8d8ff 0%, #d4eeff 60%, #c8e6a0 60%, #a8d67a 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 8px 24px rgba(140, 190, 255, 0.35); }
+.cloud { position: absolute; font-size: 40px; opacity: 0.9; animation: float 6s infinite ease-in-out; }
+.c1 { top: 20px; left: 10%; } .c2 { top: 50px; left: 55%; animation-delay: 2s; } .c3 { top: 15px; left: 80%; animation-delay: 4s; }
+.ground { position: absolute; bottom: 0; width: 100%; height: 40%; }
+.bunny { position: absolute; bottom: 25%; left: 20%; font-size: 56px; transition: left 0.4s ease; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+.flower { position: absolute; bottom: 22%; font-size: 26px; }
+.f1 { left: 60%; } .f2 { left: 78%; } .f3 { left: 90%; }
+@keyframes float { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(20px); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.step-btn { margin-top: 16px; width: 100%; padding: 18px; border: none; border-radius: 20px; background: linear-gradient(135deg, #ff7eb3, #ff9ec4); color: white; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 126, 179, 0.5); transition: transform 0.1s, box-shadow 0.2s; }
+.step-btn:active { transform: scale(0.96); box-shadow: 0 3px 8px rgba(255, 126, 179, 0.5); }
+.rewards { margin-top: 20px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 8px 24px rgba(255, 182, 213, 0.35); }
+.rewards h3 { font-size: 16px; margin-bottom: 12px; color: #ff7eb3; }
+.reward-list { display: flex; flex-direction: column; gap: 8px; }
+.reward { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff7fb; border-radius: 14px; font-size: 14px; transition: 0.3s; }
+.reward.done { background: #e6fff0; color: #3ba55d; text-decoration: line-through; }
+.reward span:first-child { font-size: 20px; }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #4a3f5a; color: #fff; padding: 12px 24px; border-radius: 20px; font-size: 14px; opacity: 0; transition: 0.4s; pointer-events: none; z-index: 999; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="avatar">🐰</div>
+<div class="stats">
+<div class="stat"><span id="steps">0</span><small>👣 шаги</small></div>
+<div class="stat"><span id="stars">0</span><small>⭐ звёзды</small></div>
+<div class="stat"><span id="level">1</span><small>🏆 уровень</small></div>
+</div>
+</header>
+<main>
+<div class="scene">
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+<div class="ground"></div>
+<div class="bunny" id="bunny">🐰</div>
+<div class="flower f1">🌷</div>
+<div class="flower f2">🌼</div>
+<div class="flower f3">🌸</div>
+</div>
+<button id="stepBtn" class="step-btn">Сделать шаг 👣</button>
+<div class="rewards">
+<h3>Награды за шаги ✨</h3>
+<div class="reward-list" id="rewardList"></div>
+</div>
+</main>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+let state = {
+  steps: parseInt(localStorage.getItem("steps") || "0"),
+  stars: parseInt(localStorage.getItem("stars") || "0"),
+  level: parseInt(localStorage.getItem("level") || "1"),
+};
+const REWARDS = [
+  { steps: 5, icon: "🌷", text: "Первый цветочек" },
+  { steps: 10, icon: "🌸", text: "Сакура" },
+  { steps: 25, icon: "⭐", text: "Первая звезда" },
+  { steps: 50, icon: "🎀", text: "Ленточка" },
+  { steps: 100, icon: "🏆", text: "Мастер шагов" },
+];
+const $steps = document.getElementById("steps");
+const $stars = document.getElementById("stars");
+const $level = document.getElementById("level");
+const $bunny = document.getElementById("bunny");
+const $btn = document.getElementById("stepBtn");
+const $toast = document.getElementById("toast");
+const $rewardList = document.getElementById("rewardList");
+function save() {
+  localStorage.setItem("steps", state.steps);
+  localStorage.setItem("stars", state.stars);
+  localStorage.setItem("level", state.level);
+}
+function render() {
+  $steps.textContent = state.steps;
+  $stars.textContent = state.stars;
+  $level.textContent = state.level;
+  const progress = (state.steps % 50) / 50;
+  const left = 20 + progress * 65;
+  $bunny.style.left = left + "%";
+  $rewardList.innerHTML = "";
+  REWARDS.forEach(r => {
+    const done = state.steps >= r.steps;
+    const el = document.createElement("div");
+    el.className = "reward" + (done ? " done" : "");
+    el.innerHTML = `<span>${r.icon}</span><span>${r.text}</span><span>${r.steps} 👣</span>`;
+    $rewardList.appendChild(el);
+  });
+}
+function showToast(text) {
+  $toast.textContent = text;
+  $toast.classList.add("show");
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => $toast.classList.remove("show"), 2000);
+}
+function makeStep() {
+  state.steps++;
+  if (state.steps % 5 === 0) { state.stars++; showToast("⭐ +1 звезда!"); }
+  const newLevel = Math.floor(state.steps / 20) + 1;
+  if (newLevel > state.level) {
+    state.level = newLevel;
+    showToast(`🏆 Уровень ${newLevel}!`);
+    tg.HapticFeedback?.notificationOccurred("success");
+  } else { tg.HapticFeedback?.impactOccurred("light"); }
+  REWARDS.forEach(r => { if (state.steps === r.steps) showToast(`${r.icon} ${r.text}!`); });
+  save(); render();
+}
+$btn.addEventListener("click", makeStep);
+$bunny.addEventListener("click", () => {
+  $bunny.style.transform = "scale(1.2)";
+  setTimeout(() => ($bunny.style.transform = ""), 200);
+});
+render();
+</script>
+</body>
+</html>
